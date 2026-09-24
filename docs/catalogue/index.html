@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Catalogue of Ships — Wrath, Sing, Goddess</title>
+<meta name="description" content="The Catalogue of Ships from Iliad Book 2: twenty-nine Achaean contingents, 1,186 ships, and the sixteen Trojan allies, with leaders, homelands, and notes.">
+<link rel="canonical" href="https://wrath-sing-goddess.com/catalogue/">
+<meta property="og:title" content="The Catalogue of Ships">
+<meta property="og:description" content="The Catalogue of Ships from Iliad Book 2: twenty-nine Achaean contingents, 1,186 ships, and the sixteen Trojan allies, with leaders, homelands, and notes.">
+<meta property="og:site_name" content="The Iliad — Wrath, Sing, Goddess">
+<meta property="og:url" content="https://wrath-sing-goddess.com/catalogue/">
+<meta property="og:image" content="https://wrath-sing-goddess.com/social.jpg">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}</style>
+</head>
+<body>
+<style>
+  :root{
+    --ground:#F2EFE7;
+    --ground-2:#E8E3D7;
+    --rule:#CFC7B4;
+    --rule-soft:#DDD6C6;
+    --ink:#1B2226;
+    --ink-2:#4A555C;
+    --ink-3:#758086;
+    --bronze:#8A5B1E;
+    --bronze-lift:#B07D3A;
+    --verdigris:#3D6E61;
+    --verdigris-lift:#4E8A7B;
+    --sea:#1C3A47;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+    --measure:63ch;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --ground:#0E1418;--ground-2:#141C21;--rule:#2A363D;--rule-soft:#1F2A30;
+      --ink:#E6E2D6;--ink-2:#A8B2B7;--ink-3:#78858C;
+      --bronze:#C79147;--bronze-lift:#E0AC60;
+      --verdigris:#5FA08E;--verdigris-lift:#77BBA7;
+      --sea:#8FB6C4;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#0E1418;--ground-2:#141C21;--rule:#2A363D;--rule-soft:#1F2A30;
+    --ink:#E6E2D6;--ink-2:#A8B2B7;--ink-3:#78858C;
+    --bronze:#C79147;--bronze-lift:#E0AC60;
+    --verdigris:#5FA08E;--verdigris-lift:#77BBA7;
+    --sea:#8FB6C4;
+  }
+  :root[data-theme="light"]{
+    --ground:#F2EFE7;--ground-2:#E8E3D7;--rule:#CFC7B4;--rule-soft:#DDD6C6;
+    --ink:#1B2226;--ink-2:#4A555C;--ink-3:#758086;
+    --bronze:#8A5B1E;--bronze-lift:#B07D3A;
+    --verdigris:#3D6E61;--verdigris-lift:#4E8A7B;
+    --sea:#1C3A47;
+  }
+
+  body{
+    background:var(--ground);color:var(--ink);
+    font-family:var(--serif);font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px;}
+
+  /* ---------- masthead ---------- */
+  .masthead{padding:72px 0 40px;border-bottom:1px solid var(--rule);}
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ink-3);margin-bottom:22px;
+  }
+  h1{
+    font-size:clamp(2.6rem,7vw,4.6rem);line-height:.98;font-weight:400;
+    letter-spacing:-.02em;text-wrap:balance;margin-bottom:20px;
+  }
+  h1 em{font-style:italic;color:var(--bronze);}
+  .standfirst{
+    max-width:var(--measure);color:var(--ink-2);font-size:1.06rem;
+  }
+  .invocation{
+    margin:34px 0 0;padding-left:20px;border-left:2px solid var(--bronze);
+    font-style:italic;color:var(--ink-2);max-width:var(--measure);
+  }
+  .invocation cite{
+    display:block;font-style:normal;font-family:var(--mono);font-size:11px;
+    letter-spacing:.1em;color:var(--ink-3);margin-top:10px;
+  }
+
+  /* ---------- hero fleet: a beached line of hulls ---------- */
+  .hero-fleet{
+    margin:38px 0 0;color:var(--bronze);
+    display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden;
+    border-bottom:1px solid var(--rule);padding-bottom:14px;
+  }
+  .hero-fleet svg{width:44px;height:26px;flex:0 0 auto;}
+  .hero-fleet svg:nth-child(n+13){opacity:.55;}
+  .hero-fleet svg:nth-child(n+19){opacity:.28;}
+
+  /* ---------- fleet chart ---------- */
+  .fleetchart{margin-top:56px;}
+  .chart-intro{max-width:var(--measure);color:var(--ink-2);font-size:.97rem;margin:16px 0 26px;}
+  .crow{
+    display:grid;grid-template-columns:150px 1fr 52px;gap:14px;align-items:center;
+    padding:5px 0;border-bottom:1px solid var(--rule-soft);
+  }
+  .crow .cname{
+    font-size:.92rem;text-align:right;color:var(--ink);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .crow .cname b{font-weight:400;display:block;font-size:.72rem;color:var(--ink-3);font-style:italic;}
+  .hulls{display:flex;gap:3px;align-items:center;color:var(--bronze);min-width:0;flex-wrap:wrap;}
+  .hulls svg{width:26px;height:16px;flex:0 0 auto;}
+  .crow .cnum{
+    font-family:var(--mono);font-size:.9rem;font-variant-numeric:tabular-nums;
+    text-align:right;color:var(--ink-2);
+  }
+  .crow.top .cname{color:var(--bronze);}
+
+  /* oared-hull rule: baseline with raked oar strokes */
+  .oarrule{
+    height:9px;margin:0;border:0;
+    background-repeat:repeat-x;background-position:left top;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Cg stroke='%238A5B1E' stroke-width='1' stroke-linecap='round' fill='none'%3E%3Cline x1='0' y1='1' x2='16' y2='1'/%3E%3Cline x1='4' y1='2' x2='1.5' y2='7'/%3E%3Cline x1='10' y1='2' x2='7.5' y2='7'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme:dark){
+    .oarrule{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Cg stroke='%23C79147' stroke-width='1' stroke-linecap='round' fill='none'%3E%3Cline x1='0' y1='1' x2='16' y2='1'/%3E%3Cline x1='4' y1='2' x2='1.5' y2='7'/%3E%3Cline x1='10' y1='2' x2='7.5' y2='7'/%3E%3C/g%3E%3C/svg%3E");}
+  }
+  :root[data-theme="dark"] .oarrule{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Cg stroke='%23C79147' stroke-width='1' stroke-linecap='round' fill='none'%3E%3Cline x1='0' y1='1' x2='16' y2='1'/%3E%3Cline x1='4' y1='2' x2='1.5' y2='7'/%3E%3Cline x1='10' y1='2' x2='7.5' y2='7'/%3E%3C/g%3E%3C/svg%3E");}
+  :root[data-theme="light"] .oarrule{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Cg stroke='%238A5B1E' stroke-width='1' stroke-linecap='round' fill='none'%3E%3Cline x1='0' y1='1' x2='16' y2='1'/%3E%3Cline x1='4' y1='2' x2='1.5' y2='7'/%3E%3Cline x1='10' y1='2' x2='7.5' y2='7'/%3E%3C/g%3E%3C/svg%3E");}
+
+  /* ---------- tally ---------- */
+  .tally{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));
+    gap:1px;background:var(--rule);border:1px solid var(--rule);
+    margin:44px 0 0;
+  }
+  .tally div{background:var(--ground);padding:18px 20px;}
+  .tally .num{
+    font-family:var(--mono);font-size:1.9rem;letter-spacing:-.03em;
+    font-variant-numeric:tabular-nums;color:var(--bronze);line-height:1.1;
+  }
+  .tally .lbl{
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-3);margin-top:6px;
+  }
+
+  /* ---------- controls ---------- */
+  .controls{
+    display:flex;flex-wrap:wrap;gap:10px 8px;align-items:center;
+    padding:26px 0 18px;position:sticky;top:0;background:var(--ground);
+    border-bottom:1px solid var(--rule);z-index:5;
+  }
+  .ctl-label{
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-3);margin-right:2px;
+  }
+  button.chip{
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    background:transparent;color:var(--ink-2);border:1px solid var(--rule);
+    padding:7px 13px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;
+  }
+  button.chip:hover{border-color:var(--ink-3);color:var(--ink);}
+  button.chip[aria-pressed="true"]{
+    background:var(--ink);color:var(--ground);border-color:var(--ink);
+  }
+  button.chip.side-a[aria-pressed="true"]{background:var(--bronze);border-color:var(--bronze);color:var(--ground);}
+  button.chip.side-t[aria-pressed="true"]{background:var(--verdigris);border-color:var(--verdigris);color:var(--ground);}
+  button.chip:focus-visible,summary:focus-visible{outline:2px solid var(--bronze-lift);outline-offset:2px;}
+  .spacer{flex:1 1 auto;}
+  .count{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.06em;font-variant-numeric:tabular-nums;}
+
+  /* ---------- roll ---------- */
+  .side-head{
+    display:flex;align-items:baseline;gap:14px;
+    margin:52px 0 4px;padding-bottom:10px;border-bottom:2px solid var(--ink);
+  }
+  .side-head h2{font-size:1.5rem;font-weight:400;letter-spacing:-.01em;}
+  .side-head .meta{
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3);
+    margin-left:auto;font-variant-numeric:tabular-nums;text-align:right;
+  }
+  .side-head.trojan{border-bottom-color:var(--verdigris);}
+  .side-head.trojan h2{color:var(--verdigris);}
+
+  .entry{border-bottom:1px solid var(--rule-soft);}
+  .entry summary{
+    display:grid;grid-template-columns:38px 1fr 96px 62px;gap:16px;align-items:baseline;
+    padding:15px 4px;cursor:pointer;list-style:none;transition:background .12s;
+  }
+  .entry summary::-webkit-details-marker{display:none;}
+  .entry summary:hover{background:var(--ground-2);}
+  .ord{
+    font-family:var(--mono);font-size:11px;color:var(--ink-3);
+    font-variant-numeric:tabular-nums;padding-top:3px;
+  }
+  .region{font-size:1.12rem;letter-spacing:-.01em;}
+  .region .leaders{
+    display:block;font-size:.83rem;color:var(--ink-2);margin-top:2px;font-style:italic;
+  }
+  .ships{
+    font-family:var(--mono);font-size:1.15rem;font-variant-numeric:tabular-nums;
+    text-align:right;color:var(--bronze);letter-spacing:-.02em;
+  }
+  .ships .unit{display:block;font-size:9px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;margin-top:1px;}
+  .ships.none{color:var(--ink-3);font-size:.95rem;}
+  .ref{
+    font-family:var(--mono);font-size:10.5px;color:var(--ink-3);text-align:right;
+    font-variant-numeric:tabular-nums;padding-top:4px;
+  }
+  /* fleet bar: ships encoded as form, not only number */
+  .bar{grid-column:3 / 4;height:2px;background:var(--rule);margin-top:5px;position:relative;}
+  .bar i{position:absolute;inset:0 auto 0 0;background:var(--bronze);display:block;}
+
+  .body{
+    padding:2px 4px 26px;display:grid;grid-template-columns:1fr;gap:16px;
+  }
+  @media(min-width:720px){.body{grid-template-columns:1fr 1fr;gap:28px;}}
+  .body h3{
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-3);margin-bottom:8px;font-weight:400;
+  }
+  .places{font-size:.92rem;color:var(--ink-2);line-height:1.75;}
+  .gloss{font-size:.95rem;color:var(--ink);max-width:var(--measure);}
+  .trojan-side .ships{color:var(--verdigris);}
+  .trojan-side .bar i{background:var(--verdigris);}
+
+  .colophon{
+    margin-top:64px;padding-top:22px;border-top:1px solid var(--rule);
+    font-size:.86rem;color:var(--ink-3);max-width:var(--measure);
+  }
+  .colophon a{color:var(--bronze);}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Archaic warship in profile, drawn from the Torr/Aristonothos silhouette:
+         crescent hull, forward-raking ram at the waterline, upswept sternpost
+         curling inward, oars raked aft. Referenced with <use> throughout. -->
+    <symbol id="ship" viewBox="0 0 40 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6"
+         stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2.5 11 C7 17.4, 25 17.4, 32 11.2"/>
+        <path d="M2.5 11 L9.5 11"/>
+        <path d="M32 11.2 C35.4 9.6, 35.8 5.6, 33 3.4 C34.8 6.4, 34.2 8.8, 31.4 10.2"/>
+        <path d="M2.5 11 L0.6 13.4 L4.6 13.9"/>
+        <path d="M9.5 11 L32 11.2"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".85">
+        <line x1="9" y1="13.2" x2="6.6" y2="17.6"/>
+        <line x1="13" y1="14.1" x2="10.6" y2="18.5"/>
+        <line x1="17" y1="14.7" x2="14.6" y2="19.1"/>
+        <line x1="21" y1="14.9" x2="18.6" y2="19.3"/>
+        <line x1="25" y1="14.6" x2="22.6" y2="19"/>
+      </g>
+    </symbol>
+    <!-- Half-hull: the remainder mark in the fleet chart -->
+    <symbol id="ship-half" viewBox="0 0 40 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6"
+         stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2.5 11 C6 15.6, 13 17, 17.5 16.4"/>
+        <path d="M2.5 11 L17.5 11.05"/>
+        <path d="M2.5 11 L0.6 13.4 L4.6 13.9"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".85">
+        <line x1="9" y1="13.2" x2="6.6" y2="17.6"/>
+        <line x1="13" y1="14.1" x2="10.6" y2="18.5"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow"><a href="../read/book-02.html#L494" style="color:inherit">Iliad · Book II · lines 494–877</a></div>
+    <h1>The Catalogue<br>of <em>Ships</em></h1>
+    <p class="standfirst">Twenty-nine Achaean contingents, forty-six named captains, one hundred
+    and eighty towns, and one thousand one hundred and eighty-six ships drawn up on the beach at
+    Troy — followed by the sixteen peoples who came to defend the city against them.</p>
+
+    <blockquote class="invocation">
+      Ten tongues were mine, ten mouths, a voice unbreakable, and a heart of bronze within me,
+      unless the Olympian Muses, daughters of aegis-bearing Zeus, remembered for me all who came
+      under Ilion.
+      <cite>2.489–492</cite>
+    </blockquote>
+
+    <div class="hero-fleet" aria-hidden="true"></div>
+
+    <div class="tally">
+      <div><div class="num">1,186</div><div class="lbl">Achaean ships</div></div>
+      <div><div class="num">29</div><div class="lbl">Contingents</div></div>
+      <div><div class="num">46</div><div class="lbl">Named captains</div></div>
+      <div><div class="num">180</div><div class="lbl">Towns named</div></div>
+      <div><div class="num">16</div><div class="lbl">Trojan allies</div></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <span class="ctl-label">Order</span>
+    <button class="chip" data-sort="march" aria-pressed="true">Order of march</button>
+    <button class="chip" data-sort="ships" aria-pressed="false">Fleet size</button>
+    <button class="chip" data-sort="name" aria-pressed="false">Name</button>
+    <span class="ctl-label" style="margin-left:14px">Side</span>
+    <button class="chip side-a" data-side="all" aria-pressed="true">Both</button>
+    <button class="chip side-a" data-side="achaeans" aria-pressed="false">Achaean</button>
+    <button class="chip side-t" data-side="trojans" aria-pressed="false">Trojan</button>
+    <span class="spacer"></span>
+    <button class="chip" id="expand" aria-pressed="false">Expand all</button>
+  </div>
+
+  <section class="fleetchart">
+    <div class="side-head">
+      <h2>The Fleet</h2>
+      <div class="meta">one hull drawn per ten ships</div>
+    </div>
+    <p class="chart-intro">The Catalogue's real content is not the total but its distribution:
+    1,186 ships shared out very unevenly among twenty-nine peoples. Drawn to scale, the roll
+    shows what the verse states only in passing — that Agamemnon led by far the most men, and
+    that the war's second-best fighter brought twelve hulls.</p>
+    <div id="chart"></div>
+  </section>
+
+  <main id="roll"></main>
+
+  <p class="colophon">
+    Compiled from this project's line-for-line <a href="../read/book-02.html#L494">translation of Book&nbsp;2</a>, one entry per contingent,
+    each keyed to its Greek line numbers. Ship totals are the poem's own; they sum to the
+    traditional 1,186. The Trojan roll gives no ship counts — the allies came overland, and the
+    poet counts them in peoples rather than hulls.
+  </p>
+  <p class="colophon" style="margin-top:12px;border:0;padding:0"><a href="../">The Iliad — Wrath, Sing, Goddess</a> · <a href="../read/">Contents</a></p>
+</div>
+
+<script>
+const DATA = {
+  "achaeans": [
+    {"n":1,"region":"Boeotians","leaders":["Peneleos","Leïtus","Arcesilaus","Prothoenor","Clonius"],"ships":50,"lines":"494-510","places":["Hyria","Aulis","Schoenus","Scolus","Eteonus","Thespeia","Graea","Mycalessus","Harma","Eilesium","Erythrae","Eleon","Hyle","Peteon","Ocalea","Medeon","Copae","Eutresis","Thisbe","Coroneia","Haliartus","Plataea","Glisas","Hypothebae","Onchestus","Arne","Mideia","Nisa","Anthedon"],"note":"The only entry to state its crew size: 120 young men per ship."},
+    {"n":2,"region":"Orchomenus","leaders":["Ascalaphus","Ialmenus"],"ships":30,"lines":"511-516","places":["Aspledon","Minyan Orchomenus"],"note":"Sons of Ares by Astyoche, who bore them in secret."},
+    {"n":3,"region":"Phocians","leaders":["Schedius","Epistrophus"],"ships":40,"lines":"517-526","places":["Cyparissus","Pytho","Crisa","Daulis","Panopeus","Anemoreia","Hyampolis","Cephisus","Lilaea"],"note":"Armed on the left, next to the Boeotians."},
+    {"n":4,"region":"Locrians","leaders":["Ajax son of Oïleus"],"ships":40,"lines":"527-535","places":["Cynus","Opoeis","Calliarus","Bessa","Scarphe","Augeae","Tarphe","Thronium"],"note":"The lesser Ajax — a little man in a linen corslet, but with the spear he surpassed all Hellenes and Achaeans."},
+    {"n":5,"region":"Abantes of Euboea","leaders":["Elephenor"],"ships":40,"lines":"536-545","places":["Chalcis","Eretria","Histiaea","Cerinthus","Dios","Carystus","Styra"],"note":"Spearmen who wore their hair grown long behind."},
+    {"n":6,"region":"Athens","leaders":["Menestheus"],"ships":50,"lines":"546-556","places":["Athens"],"note":"No man alive his equal at marshaling horses and shield-bearing men — Nestor alone rivaled him, for he was older."},
+    {"n":7,"region":"Salamis","leaders":["Ajax son of Telamon"],"ships":12,"lines":"557-558","places":["Salamis"],"note":"The war's second-best fighter gets the shortest entry in the Catalogue — two lines. Antiquity accused Athens of forging the second one to claim Salamis."},
+    {"n":8,"region":"Argos","leaders":["Diomedes","Sthenelus","Euryalus"],"ships":80,"lines":"559-568","places":["Argos","Tiryns","Hermione","Asine","Troezen","Eïones","Epidaurus","Aegina","Mases"],"note":"Three named leaders, but the poet twice insists: the leader of them all was Diomedes."},
+    {"n":9,"region":"Mycenae","leaders":["Agamemnon"],"ships":100,"lines":"569-580","places":["Mycenae","Corinth","Cleonae","Orneiae","Araethyrea","Sicyon","Hyperesia","Gonoessa","Pellene","Aegium","Aegialus","Helice"],"note":"The largest fleet. He stood out among the heroes because he was best, and led by far the most men."},
+    {"n":10,"region":"Lacedaemon","leaders":["Menelaus"],"ships":60,"lines":"581-590","places":["Lacedaemon","Pharis","Sparta","Messe","Bryseiae","Augeae","Amyclae","Helos","Laas","Oetylus"],"note":"They armed apart from his brother's men. Beyond all others his heart was set on avenging the struggles and groans of Helen."},
+    {"n":11,"region":"Pylos","leaders":["Nestor"],"ships":90,"lines":"591-602","places":["Pylos","Arene","Thryon","Aepy","Cyparisseeis","Amphigeneia","Pteleos","Helos","Dorium"],"note":"At Dorium the Muses met Thamyris the Thracian and ended his singing — a parable of song as a revocable gift, placed just after the poet's own invocation."},
+    {"n":12,"region":"Arcadia","leaders":["Agapenor"],"ships":60,"lines":"603-614","places":["Cyllene","Aepytus' tomb","Pheneos","Orchomenus","Rhipe","Stratie","Enispe","Tegea","Mantinea","Stymphelus","Parrhasia"],"note":"Landlocked men: Agamemnon lent them the ships himself, since the works of the sea were no concern of theirs."},
+    {"n":13,"region":"Epeians of Elis","leaders":["Amphimachus","Thalpius","Diores","Polyxeinus"],"ships":40,"lines":"615-624","places":["Buprasium","Elis","Hyrmine","Myrsinus","Olenian rock","Alesium"],"note":"Four leaders, ten ships each — the only contingent organized in equal quarters."},
+    {"n":14,"region":"Dulichium","leaders":["Meges"],"ships":40,"lines":"625-630","places":["Dulichium","Echinae"],"note":"His father Phyleus had moved there in anger at his own father."},
+    {"n":15,"region":"Cephallenians","leaders":["Odysseus"],"ships":12,"lines":"631-637","places":["Ithaca","Neriton","Crocyleia","Aegilips","Zacynthus","Samos","the mainland"],"note":"Twelve ships with cheeks of vermilion — prows painted with red ochre."},
+    {"n":16,"region":"Aetolians","leaders":["Thoas"],"ships":40,"lines":"638-644","places":["Pleuron","Olenus","Pylene","Chalcis","Calydon"],"note":"He leads because the house of Oeneus is extinct — Meleager dead, and all his brothers."},
+    {"n":17,"region":"Crete","leaders":["Idomeneus","Meriones"],"ships":80,"lines":"645-652","places":["Cnossos","Gortyn","Lyctus","Miletus","Lycastus","Phaestus","Rhytium"],"note":"Hundred-citied Crete."},
+    {"n":18,"region":"Rhodes","leaders":["Tlepolemus"],"ships":9,"lines":"653-670","places":["Lindus","Ialysus","Cameirus"],"note":"Heracles' son, exiled for killing his father's aged uncle; he fled over the sea and settled Rhodes in three tribes."},
+    {"n":19,"region":"Syme","leaders":["Nireus"],"ships":3,"lines":"671-675","places":["Syme"],"note":"The most beautiful man who came under Ilion, after Achilles — but a slight man, and few people followed him. His name opens three consecutive lines."},
+    {"n":20,"region":"Cos and the Calydnae","leaders":["Pheidippus","Antiphus"],"ships":30,"lines":"676-680","places":["Nisyrus","Crapathus","Casus","Cos","Calydnae"],"note":"Grandsons of Heracles."},
+    {"n":21,"region":"Myrmidons","leaders":["Achilles"],"ships":50,"lines":"681-694","places":["Pelasgian Argos","Alos","Alope","Trachis","Phthia","Hellas"],"note":"Mustered but not fighting. He lay among the ships in wrath over Briseis — \"but he was soon to rise.\""},
+    {"n":22,"region":"Phylace","leaders":["Protesilaus (dead)","Podarces"],"ships":40,"lines":"695-710","places":["Phylace","Pyrasus","Iton","Antron","Pteleos"],"note":"Killed leaping from his ship, far the first of the Achaeans ashore; his wife left behind with torn cheeks, his house but half-built. His younger brother took the command."},
+    {"n":23,"region":"Pherae","leaders":["Eumelus"],"ships":11,"lines":"711-715","places":["Pherae","Boebe","Glaphyrae","Iolcus"],"note":"Driver of the best horses in the army — the mares Apollo raised, matched in coat and years, backs level as a plumb-line."},
+    {"n":24,"region":"Methone","leaders":["Philoctetes (on Lemnos)","Medon"],"ships":7,"lines":"716-728","places":["Methone","Thaumacia","Meliboea","Olizon"],"note":"Fifty rowers a ship, every one a bowman. Their master archer lay abandoned on Lemnos with a snakebite — \"but soon the Argives were to remember lord Philoctetes.\""},
+    {"n":25,"region":"Tricca","leaders":["Podaleirius","Machaon"],"ships":30,"lines":"729-733","places":["Tricca","Ithome","Oechalia"],"note":"The two sons of Asclepius: the army's physicians."},
+    {"n":26,"region":"Ormenion","leaders":["Eurypylus"],"ships":40,"lines":"734-737","places":["Ormenion","Hypereia","Asterium","Titanus"],"note":null},
+    {"n":27,"region":"Argissa","leaders":["Polypoetes","Leonteus"],"ships":40,"lines":"738-747","places":["Argissa","Gyrtone","Orthe","Elone","Oloosson"],"note":"Polypoetes was begotten on the day his father drove the shaggy beast-men — the Centaurs — out of Pelion."},
+    {"n":28,"region":"Cyphus","leaders":["Gouneus"],"ships":22,"lines":"748-755","places":["Cyphus","Dodona","Titaressus"],"note":"By the Titaressus, which floats on the Peneius like oil without mingling — a branch broken off the water of Styx."},
+    {"n":29,"region":"Magnetes","leaders":["Prothoos"],"ships":40,"lines":"756-759","places":["Peneius","Pelion"],"note":"The last entry: \"These, then, were the leaders and lords of the Danaans.\""}
+  ],
+  "trojans": [
+    {"n":1,"region":"Trojans","leaders":["Hector"],"ships":null,"lines":"816-818","places":["Troy"],"note":"With him by far the most and the best troops armed themselves, eager with their spears."},
+    {"n":2,"region":"Dardanians","leaders":["Aeneas","Archelochus","Acamas"],"ships":null,"lines":"819-823","places":["Ida"],"note":"Born to Anchises by Aphrodite on the spurs of Ida — a goddess bedded with a mortal."},
+    {"n":3,"region":"Zeleia","leaders":["Pandarus"],"ships":null,"lines":"824-827","places":["Zeleia","Aesepus"],"note":"To whom Apollo himself gave the bow. He breaks the truce in Book 4."},
+    {"n":4,"region":"Adresteia","leaders":["Adrestus","Amphius"],"ships":null,"lines":"828-834","places":["Adresteia","Apaesus","Pityeia","Tereia"],"note":"Their father Merops, best of seers, forbade them to go; they would not obey, for the fates of black death were leading them on."},
+    {"n":5,"region":"Percote and Sestus","leaders":["Asius"],"ships":null,"lines":"835-839","places":["Percote","Practius","Sestus","Abydos","Arisbe"],"note":"Carried from Arisbe by horses tall and fire-colored."},
+    {"n":6,"region":"Pelasgians","leaders":["Hippothous","Pylaeus"],"ships":null,"lines":"840-843","places":["Larisa"],"note":null},
+    {"n":7,"region":"Thracians","leaders":["Acamas","Peiroos"],"ships":null,"lines":"844-845","places":["the Hellespont"],"note":null},
+    {"n":8,"region":"Cicones","leaders":["Euphemus"],"ships":null,"lines":"846-847","places":["Cicones"],"note":null},
+    {"n":9,"region":"Paeonians","leaders":["Pyraechmes"],"ships":null,"lines":"848-850","places":["Amydon","Axius"],"note":"From far away — the Axius, whose water spreads fairest over the earth."},
+    {"n":10,"region":"Paphlagonians","leaders":["Pylaemenes"],"ships":null,"lines":"851-855","places":["Eneti","Cytorus","Sesamus","Parthenius","Cromna","Aegialus","Erythini"],"note":"From the Eneti, where the breed of wild mules is born."},
+    {"n":11,"region":"Halizones","leaders":["Odius","Epistrophus"],"ships":null,"lines":"856-857","places":["Alybe"],"note":"From far away, from Alybe, where silver has its birthplace."},
+    {"n":12,"region":"Mysians","leaders":["Chromis","Ennomus"],"ships":null,"lines":"858-861","places":["Mysia"],"note":"Ennomus read birds, but his birds did not save him from black doom: Achilles broke him in the river."},
+    {"n":13,"region":"Phrygians","leaders":["Phorcys","Ascanius"],"ships":null,"lines":"862-863","places":["Ascania"],"note":"Eager to fight in the press of battle."},
+    {"n":14,"region":"Maeonians","leaders":["Mesthles","Antiphus"],"ships":null,"lines":"864-866","places":["Tmolus","Gygaean lake"],"note":"Sons of Talaemenes, whom the Gygaean lake bore."},
+    {"n":15,"region":"Carians","leaders":["Nastes","Amphimachus"],"ships":null,"lines":"867-875","places":["Miletus","Phthires","Maeander","Mycale"],"note":"Carians of barbarous speech — the first \"barbar-\" word in Greek literature. Amphimachus went to war decked in gold, like a girl; Achilles killed him in the river and carried off the gold."},
+    {"n":16,"region":"Lycians","leaders":["Sarpedon","Glaucus"],"ships":null,"lines":"876-877","places":["Lycia","Xanthus"],"note":"From far Lycia, from the eddying Xanthus. Zeus's own son closes the roll."}
+  ]
+};
+
+const roll = document.getElementById('roll');
+let sort = 'march', side = 'all', expanded = false;
+
+const SHIP = n => `<svg viewBox="0 0 40 24"><use href="#${n}"/></svg>`;
+
+/* hero: a beached line of hulls, receding */
+document.querySelector('.hero-fleet').innerHTML = SHIP('ship').repeat(24);
+
+/* fleet chart: one hull per ten ships, remainder as a half-hull */
+(function chart(){
+  const host = document.getElementById('chart');
+  const list = [...DATA.achaeans].sort((a,b) => b.ships - a.ships || a.n - b.n);
+  host.innerHTML = list.map((d,i) => {
+    /* round to the nearest half-hull, so 9 reads as a full hull, not half of one */
+    const halves = Math.max(1, Math.round(d.ships / 5));
+    const full   = Math.floor(halves / 2);
+    const half   = halves % 2;
+    const hulls  = SHIP('ship').repeat(full) + SHIP('ship-half').repeat(half);
+    return `<div class="crow${i < 3 ? ' top' : ''}">
+      <div class="cname">${d.region}<b>${d.leaders[0]}</b></div>
+      <div class="hulls">${hulls}</div>
+      <div class="cnum">${d.ships}</div>
+    </div>`;
+  }).join('');
+})();
+
+function entry(d, sideKey){
+  const det = document.createElement('details');
+  det.className = 'entry' + (sideKey === 'trojans' ? ' trojan-side' : '');
+  det.open = expanded;
+
+  const maxShips = 100;
+  const shipCell = d.ships
+    ? `<div class="ships">${d.ships}<span class="unit">ships</span></div>
+       <div class="bar"><i style="width:${(d.ships / maxShips) * 100}%"></i></div>`
+    : `<div class="ships none">—</div>`;
+
+  det.innerHTML = `
+    <summary>
+      <div class="ord">${String(d.n).padStart(2,'0')}</div>
+      <div class="region">${d.region}<span class="leaders">${d.leaders.join(' · ')}</span></div>
+      ${shipCell}
+      <div class="ref">${d.lines}</div>
+    </summary>
+    <div class="body">
+      <div>
+        <h3>Homelands</h3>
+        <div class="places">${d.places.join(' · ')}</div>
+      </div>
+      ${d.note ? `<div><h3>Note</h3><div class="gloss">${d.note}</div></div>` : ''}
+    </div>`;
+  return det;
+}
+
+function sorted(list){
+  const c = [...list];
+  if (sort === 'ships') c.sort((a,b) => (b.ships||0) - (a.ships||0) || a.n - b.n);
+  else if (sort === 'name') c.sort((a,b) => a.region.localeCompare(b.region));
+  else c.sort((a,b) => a.n - b.n);
+  return c;
+}
+
+function render(){
+  /* the chart counts hulls; the Trojan roll has none to count */
+  document.querySelector('.fleetchart').style.display =
+    side === 'trojans' ? 'none' : '';
+  roll.textContent = '';
+  const sides = [
+    ['achaeans','The Achaean Roll', DATA.achaeans],
+    ['trojans','The Trojans and Their Allies', DATA.trojans]
+  ];
+  for (const [key, title, list] of sides){
+    if (side !== 'all' && side !== key) continue;
+    const ships = list.reduce((s,x) => s + (x.ships||0), 0);
+    if (key === 'trojans' && side === 'all'){
+      const r = document.createElement('div');
+      r.className = 'oarrule';
+      r.style.marginTop = '54px';
+      roll.append(r);
+    }
+    const h = document.createElement('div');
+    h.className = 'side-head' + (key === 'trojans' ? ' trojan' : '');
+    h.innerHTML = `<h2>${title}</h2>
+      <div class="meta">${list.length} contingents${ships ? ' · ' + ships.toLocaleString() + ' ships' : ' · no ships counted'}</div>`;
+    roll.append(h);
+    for (const d of sorted(list)) roll.append(entry(d, key));
+  }
+}
+
+document.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => {
+  sort = b.dataset.sort;
+  document.querySelectorAll('[data-sort]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  render();
+}));
+
+document.querySelectorAll('[data-side]').forEach(b => b.addEventListener('click', () => {
+  side = b.dataset.side;
+  document.querySelectorAll('[data-side]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  render();
+}));
+
+document.getElementById('expand').addEventListener('click', e => {
+  expanded = !expanded;
+  e.currentTarget.setAttribute('aria-pressed', String(expanded));
+  e.currentTarget.textContent = expanded ? 'Collapse all' : 'Expand all';
+  render();
+});
+
+render();
+</script>
+
+</body></html>

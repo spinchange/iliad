@@ -929,7 +929,7 @@ def build_crawler_files(total: int, total_notes: int) -> None:
              f"{SITE}/read/introduction.html"]
             + [f"{SITE}/read/book-{n:02d}.html" for n in range(1, 25)]
             + [f"{SITE}/read/names.html", f"{SITE}/read/further-reading.html",
-               f"{SITE}/api/"])
+               f"{SITE}/api/", f"{SITE}/catalogue/"])
     (DOCS / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
