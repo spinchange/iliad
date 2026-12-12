@@ -8,7 +8,7 @@
 <g id="meanderF"><g fill="none" stroke="#ead9b4" stroke-width="3.6"><path d="M0 5 H40"/><path d="M0 34 H40"/><path d="M28 34 V11 H11 V26 H19"/></g></g><g id="dotsF"><circle cx="6" cy="6" r="2.6" fill="#ead9b4"/></g><g id="warrior"><line x1="17" y1="10" x2="17" y2="-52" stroke="#ead9b4" stroke-width="2.6" stroke-linecap="round"/><path d="M17 -52 L13 -44 L21 -44 Z" fill="#ead9b4"/><path d="M-10 0 L10 0 L0 -16 Z" fill="#ead9b4"/><path d="M0 -16 L9 -32 L-9 -32 Z" fill="#ead9b4"/><circle cx="0" cy="-38" r="5.4" fill="#ead9b4"/><path d="M-4 0 L-9 12 M4 0 L9 12" stroke="#ead9b4" stroke-width="3" stroke-linecap="round"/><path d="M-13 -26 a7 7 0 1 1 0 -0.1 M-13 -12 a7 7 0 1 1 0 -0.1" fill="none" stroke="#ead9b4" stroke-width="2.8"/><line x1="-9" y1="-32" x2="-2" y2="-26" stroke="#ead9b4" stroke-width="2.6" stroke-linecap="round"/></g><g id="dancer"><path d="M-9 0 L9 0 L0 -17 Z" fill="#ead9b4"/><path d="M0 -17 L7 -30 L-7 -30 Z" fill="#ead9b4"/><circle cx="0" cy="-36" r="5" fill="#ead9b4"/><path d="M-7 -28 L-19 -20 M7 -28 L19 -20" fill="none" stroke="#ead9b4" stroke-width="2.8" stroke-linecap="round"/><path d="M-4 0 L-9 11 M4 0 L9 11" stroke="#ead9b4" stroke-width="2.8" stroke-linecap="round"/></g><g id="ox"><path d="M-17 -8 L13 -8 L13 -20 L-17 -20 Z" fill="#ead9b4"/><path d="M-14 -8 L-14 6 M-6 -8 L-6 6 M4 -8 L4 6 M11 -8 L11 6" stroke="#ead9b4" stroke-width="2.8" stroke-linecap="round"/><path d="M13 -20 L24 -14 L24 -6 L15 -8 Z" fill="#ead9b4"/><path d="M17 -21 L14 -30 M22 -19 L25 -28" fill="none" stroke="#ead9b4" stroke-width="2.4" stroke-linecap="round"/><path d="M-17 -19 L-24 -26" stroke="#ead9b4" stroke-width="2.4" stroke-linecap="round"/></g><g id="star"><line x1="-10" y1="0" x2="10" y2="0" stroke="#ead9b4" stroke-width="2.4"/><line x1="0" y1="-10" x2="0" y2="10" stroke="#ead9b4" stroke-width="2.4"/><line x1="-7.1" y1="-7.1" x2="7.1" y2="7.1" stroke="#ead9b4" stroke-width="2.4"/><line x1="-7.1" y1="7.1" x2="7.1" y2="-7.1" stroke="#ead9b4" stroke-width="2.4"/><circle cx="0" cy="0" r="2.8" fill="#ead9b4"/></g></defs>
 <rect x="0" y="0" width="1396.30" height="925.00" fill="url(#wine)"/>
 <rect x="783.80" y="0" width="612.50" height="925.00" fill="url(#vigF)"/>
-<g transform="translate(796.300,12.500) scale(0.750000)">
+<g transform="translate(811.273,53.709) scale(0.681319)">
 
   <rect x="36" y="36" width="728" height="1128" fill="none" stroke="#ead9b4" stroke-width="2.5" opacity="0.9"/>
   <rect x="48" y="48" width="704" height="1104" fill="none" stroke="#ead9b4" stroke-width="1" opacity="0.4"/>
@@ -46,43 +46,42 @@
 
 </g>
 <g>
-<line x1="621.50" y1="37.50" x2="621.50" y2="887.50" stroke="#ead9b4" stroke-width="1" opacity="0.30"/>
-<line x1="774.80" y1="37.50" x2="774.80" y2="887.50" stroke="#ead9b4" stroke-width="1" opacity="0.30"/>
+<line x1="621.50" y1="78.24" x2="621.50" y2="846.76" stroke="#ead9b4" stroke-width="1" opacity="0.30"/>
+<line x1="774.80" y1="78.24" x2="774.80" y2="846.76" stroke="#ead9b4" stroke-width="1" opacity="0.30"/>
 <g transform="translate(698.15,462.50) rotate(90)" text-anchor="middle" font-family="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif">
 <text x="0" y="-13" font-size="46" fill="#ead9b4" letter-spacing="2">HOMER’S ILIAD</text>
 <text x="0" y="26" font-size="22" fill="#c99b3f" letter-spacing="3" opacity="0.95">TRANSLATED BY CLAUDE</text>
 </g>
-<clipPath id="tile-clip-5"><rect x="625.5" y="50" width="145.3" height="50"/></clipPath><g clip-path="url(#tile-clip-5)" opacity="0.85"><use href="#meander" x="600" y="50"/><use href="#meander" x="650" y="50"/><use href="#meander" x="700" y="50"/><use href="#meander" x="750" y="50"/></g>
-<clipPath id="tile-clip-6"><rect x="625.5" y="800" width="145.3" height="50"/></clipPath><g clip-path="url(#tile-clip-6)" opacity="0.85"><use href="#meander" x="600" y="800"/><use href="#meander" x="650" y="800"/><use href="#meander" x="700" y="800"/><use href="#meander" x="750" y="800"/></g>
+<clipPath id="tile-clip-5"><rect x="0" y="0" width="150" height="50"/></clipPath><g clip-path="url(#tile-clip-5)" opacity="0.85" transform="translate(630.65,86.24) scale(0.9)"><use href="#meander" x="0" y="0"/><use href="#meander" x="50" y="0"/><use href="#meander" x="100" y="0"/></g>
+<clipPath id="tile-clip-6"><rect x="0" y="0" width="150" height="50"/></clipPath><g clip-path="url(#tile-clip-6)" opacity="0.85" transform="translate(630.65,793.76) scale(0.9)"><use href="#meander" x="0" y="0"/><use href="#meander" x="50" y="0"/><use href="#meander" x="100" y="0"/></g>
 </g>
 <g>
-<rect x="36.50" y="36.50" width="539.50" height="852.00" fill="none" stroke="#ead9b4" stroke-width="2.5" opacity="0.55"/>
-<clipPath id="tile-clip-7"><rect x="82.5" y="50" width="447.5" height="50"/></clipPath><g clip-path="url(#tile-clip-7)" opacity="0.9"><use href="#meander" x="50" y="50"/><use href="#meander" x="100" y="50"/><use href="#meander" x="150" y="50"/><use href="#meander" x="200" y="50"/><use href="#meander" x="250" y="50"/><use href="#meander" x="300" y="50"/><use href="#meander" x="350" y="50"/><use href="#meander" x="400" y="50"/><use href="#meander" x="450" y="50"/><use href="#meander" x="500" y="50"/></g>
+<rect x="64.50" y="78.24" width="496.00" height="768.53" fill="none" stroke="#ead9b4" stroke-width="2.5" opacity="0.55"/>
+<clipPath id="tile-clip-7"><rect x="0" y="0" width="400" height="50"/></clipPath><g clip-path="url(#tile-clip-7)" opacity="0.9" transform="translate(112.50,108.24)"><use href="#meander" x="0" y="0"/><use href="#meander" x="50" y="0"/><use href="#meander" x="100" y="0"/><use href="#meander" x="150" y="0"/><use href="#meander" x="200" y="0"/><use href="#meander" x="250" y="0"/><use href="#meander" x="300" y="0"/><use href="#meander" x="350" y="0"/></g>
 <g font-family="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif" fill="#ead9b4">
-<text x="306.25" y="162.00" font-size="26" font-style="italic" text-anchor="middle" opacity="0.72">μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος</text>
-<line x1="216.25" y1="192.00" x2="396.25" y2="192.00" stroke="#c99b3f" stroke-width="1.2" opacity="0.85"/>
-<text x="82.50" y="238.00" font-size="18.04" opacity="0.92">A complete line-for-line English translation of</text>
-<text x="82.50" y="262.17" font-size="18.04" opacity="0.92">Homer’s <tspan font-style="italic">Iliad</tspan> — all 24 books, 15,687 lines, with</text>
-<text x="82.50" y="286.35" font-size="18.04" opacity="0.92">one English line for every line of the Greek and</text>
-<text x="82.50" y="310.52" font-size="18.04" opacity="0.92">the same line numbering throughout, so any</text>
-<text x="82.50" y="334.69" font-size="18.04" opacity="0.92">passage can be cited as book.line and found in</text>
-<text x="82.50" y="358.87" font-size="18.04" opacity="0.92">either language.</text>
-<text x="82.50" y="396.57" font-size="16.40" opacity="0.8">The edition carries a scholarly apparatus of 829 line</text>
-<text x="82.50" y="418.55" font-size="16.40" opacity="0.8">notes, the translator’s commentary on every book, a</text>
-<text x="82.50" y="440.52" font-size="16.40" opacity="0.8">guide to the poem’s ancient company, and an index of</text>
-<text x="82.50" y="462.50" font-size="16.40" opacity="0.8">its principal persons, gods, peoples, and places.</text>
-<text x="82.50" y="496.78" font-size="15.58" opacity="0.72">Translated by Claude (Fable 5), a large language model,</text>
-<text x="82.50" y="517.65" font-size="15.58" opacity="0.72">under the editorial direction of Chris Duffy. The</text>
-<text x="82.50" y="538.53" font-size="15.58" opacity="0.72">translation is dedicated to the public domain under CC0</text>
-<text x="82.50" y="559.41" font-size="15.58" opacity="0.72">1.0: no permission or attribution is required for any</text>
-<text x="82.50" y="580.28" font-size="15.58" opacity="0.72">use.</text>
+<text x="312.50" y="220.24" font-size="23" font-style="italic" text-anchor="middle" opacity="0.72">μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος</text>
+<line x1="222.50" y1="250.24" x2="402.50" y2="250.24" stroke="#c99b3f" stroke-width="1.2" opacity="0.85"/>
+<text x="112.50" y="296.24" font-size="15.40" opacity="0.92">A complete line-for-line English translation of</text>
+<text x="112.50" y="316.87" font-size="15.40" opacity="0.92">Homer’s <tspan font-style="italic">Iliad</tspan> — all 24 books, 15,687 lines, with</text>
+<text x="112.50" y="337.51" font-size="15.40" opacity="0.92">one English line for every line of the Greek and</text>
+<text x="112.50" y="358.14" font-size="15.40" opacity="0.92">the same line numbering throughout, so any passage</text>
+<text x="112.50" y="378.78" font-size="15.40" opacity="0.92">can be cited as book.line and found in either</text>
+<text x="112.50" y="399.42" font-size="15.40" opacity="0.92">language.</text>
+<text x="112.50" y="431.60" font-size="14.00" opacity="0.8">The edition carries a scholarly apparatus of 829 line</text>
+<text x="112.50" y="450.36" font-size="14.00" opacity="0.8">notes, the translator’s commentary on every book, a guide</text>
+<text x="112.50" y="469.12" font-size="14.00" opacity="0.8">to the poem’s ancient company, and an index of its</text>
+<text x="112.50" y="487.88" font-size="14.00" opacity="0.8">principal persons, gods, peoples, and places.</text>
+<text x="112.50" y="517.14" font-size="13.30" opacity="0.72">Translated by Claude (Fable 5), a large language model,</text>
+<text x="112.50" y="534.96" font-size="13.30" opacity="0.72">under the editorial direction of Chris Duffy. The</text>
+<text x="112.50" y="552.79" font-size="13.30" opacity="0.72">translation is dedicated to the public domain under CC0 1.0:</text>
+<text x="112.50" y="570.61" font-size="13.30" opacity="0.72">no permission or attribution is required for any use.</text>
 </g>
-<line x1="82.50" y1="670.00" x2="530.00" y2="670.00" stroke="#ead9b4" stroke-width="2" opacity="0.75"/>
-<clipPath id="tile-clip-8"><rect x="92.5" y="678" width="427.5" height="13"/></clipPath><g clip-path="url(#tile-clip-8)" opacity="0.75"><use href="#dots" x="75" y="675"/><use href="#dots" x="93.75" y="675"/><use href="#dots" x="112.5" y="675"/><use href="#dots" x="131.25" y="675"/><use href="#dots" x="150" y="675"/><use href="#dots" x="168.75" y="675"/><use href="#dots" x="187.5" y="675"/><use href="#dots" x="206.25" y="675"/><use href="#dots" x="225" y="675"/><use href="#dots" x="243.75" y="675"/><use href="#dots" x="262.5" y="675"/><use href="#dots" x="281.25" y="675"/><use href="#dots" x="300" y="675"/><use href="#dots" x="318.75" y="675"/><use href="#dots" x="337.5" y="675"/><use href="#dots" x="356.25" y="675"/><use href="#dots" x="375" y="675"/><use href="#dots" x="393.75" y="675"/><use href="#dots" x="412.5" y="675"/><use href="#dots" x="431.25" y="675"/><use href="#dots" x="450" y="675"/><use href="#dots" x="468.75" y="675"/><use href="#dots" x="487.5" y="675"/><use href="#dots" x="506.25" y="675"/><use href="#dots" x="75" y="690"/><use href="#dots" x="93.75" y="690"/><use href="#dots" x="112.5" y="690"/><use href="#dots" x="131.25" y="690"/><use href="#dots" x="150" y="690"/><use href="#dots" x="168.75" y="690"/><use href="#dots" x="187.5" y="690"/><use href="#dots" x="206.25" y="690"/><use href="#dots" x="225" y="690"/><use href="#dots" x="243.75" y="690"/><use href="#dots" x="262.5" y="690"/><use href="#dots" x="281.25" y="690"/><use href="#dots" x="300" y="690"/><use href="#dots" x="318.75" y="690"/><use href="#dots" x="337.5" y="690"/><use href="#dots" x="356.25" y="690"/><use href="#dots" x="375" y="690"/><use href="#dots" x="393.75" y="690"/><use href="#dots" x="412.5" y="690"/><use href="#dots" x="431.25" y="690"/><use href="#dots" x="450" y="690"/><use href="#dots" x="468.75" y="690"/><use href="#dots" x="487.5" y="690"/><use href="#dots" x="506.25" y="690"/></g>
-<clipPath id="tile-clip-9"><rect x="82.5" y="700" width="447.5" height="50"/></clipPath><g clip-path="url(#tile-clip-9)" opacity="0.75"><use href="#meander" x="50" y="700"/><use href="#meander" x="100" y="700"/><use href="#meander" x="150" y="700"/><use href="#meander" x="200" y="700"/><use href="#meander" x="250" y="700"/><use href="#meander" x="300" y="700"/><use href="#meander" x="350" y="700"/><use href="#meander" x="400" y="700"/><use href="#meander" x="450" y="700"/><use href="#meander" x="500" y="700"/></g>
+<line x1="112.50" y1="632.76" x2="512.50" y2="632.76" stroke="#ead9b4" stroke-width="2" opacity="0.75"/>
+<clipPath id="tile-clip-8"><rect x="0" y="0" width="375" height="15"/></clipPath><g clip-path="url(#tile-clip-8)" opacity="0.75" transform="translate(125.00,639.76)"><use href="#dots" x="0" y="0"/><use href="#dots" x="18.75" y="0"/><use href="#dots" x="37.5" y="0"/><use href="#dots" x="56.25" y="0"/><use href="#dots" x="75" y="0"/><use href="#dots" x="93.75" y="0"/><use href="#dots" x="112.5" y="0"/><use href="#dots" x="131.25" y="0"/><use href="#dots" x="150" y="0"/><use href="#dots" x="168.75" y="0"/><use href="#dots" x="187.5" y="0"/><use href="#dots" x="206.25" y="0"/><use href="#dots" x="225" y="0"/><use href="#dots" x="243.75" y="0"/><use href="#dots" x="262.5" y="0"/><use href="#dots" x="281.25" y="0"/><use href="#dots" x="300" y="0"/><use href="#dots" x="318.75" y="0"/><use href="#dots" x="337.5" y="0"/><use href="#dots" x="356.25" y="0"/></g>
+<clipPath id="tile-clip-9"><rect x="0" y="0" width="400" height="50"/></clipPath><g clip-path="url(#tile-clip-9)" opacity="0.75" transform="translate(112.50,662.76)"><use href="#meander" x="0" y="0"/><use href="#meander" x="50" y="0"/><use href="#meander" x="100" y="0"/><use href="#meander" x="150" y="0"/><use href="#meander" x="200" y="0"/><use href="#meander" x="250" y="0"/><use href="#meander" x="300" y="0"/><use href="#meander" x="350" y="0"/></g>
 <g font-family="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif" fill="#ead9b4" text-anchor="middle">
-<text x="306.25" y="808.50" font-size="18" opacity="0.62" letter-spacing="3">TRANSLATION CC0 · APPARATUS CC BY 4.0</text>
-<text x="306.25" y="848.50" font-size="26" fill="#c99b3f" letter-spacing="2">wrath-sing-goddess.com</text>
+<text x="312.50" y="766.76" font-size="15" opacity="0.62" letter-spacing="2">TRANSLATION CC0 · APPARATUS CC BY 4.0</text>
+<text x="312.50" y="806.76" font-size="26" fill="#c99b3f" letter-spacing="2">wrath-sing-goddess.com</text>
 </g>
 </g>
 </svg>

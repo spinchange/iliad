@@ -59,6 +59,7 @@ EBOOK_CONVERT = (
 WRAP_H_IN = 9.25
 BLEED_IN = 0.125
 PANEL_IN = 6.125
+SAFE_IN = 0.5             # Lulu's safety margin inside each trim and fold
 PAGES_PER_INCH = 444      # Lulu's bulk for every paperback stock
 SPINE_ADD_IN = 0.06       # Lulu's fixed allowance on top of the page block
 
@@ -200,7 +201,22 @@ def build_svg(spine_in: float, with_url: bool, front: str = "hybrid") -> str:
     back_x = 0.0
     spine_x = P
     front_x = P + S
-    safe = 0.375 * UPI          # 3/8in from every trimmed edge
+
+    # Each cover's trimmed panel is 6in wide and runs from the fold to the
+    # trim: the bleed is on the three outer edges only, never at the fold.
+    # Lulu's previewer shades a 0.5in safety margin inside every trimmed
+    # edge and inside each fold; the frames sit just within it, and both
+    # covers are centred on their trimmed panels.
+    TRIM_W = 6.0 * UPI
+    TRIM_H = 9.0 * UPI
+    frame_inset = SAFE_IN * UPI + 2.0
+    # the front design is 800x1200 with its frame 36u in from each side
+    fs = (TRIM_W / 2 - frame_inset) / (400.0 - 36.0)
+    frame_hw = (400.0 - 36.0) * fs
+    frame_hh = (600.0 - 36.0) * fs
+    back_cx = B + TRIM_W / 2
+    front_cx = front_x + TRIM_W / 2
+    mid_y = B + TRIM_H / 2
 
     o: list[str] = []
     add = o.append
@@ -236,11 +252,11 @@ def build_svg(spine_in: float, with_url: bool, front: str = "hybrid") -> str:
     add(f'<rect x="0" y="0" width="{W:.2f}" height="{H:.2f}" fill="url(#wine)"/>')
     add(f'<rect x="{front_x:.2f}" y="0" width="{P:.2f}" height="{H:.2f}" fill="url(#vigF)"/>')
 
-    # ---- FRONT COVER: the cover design at 800x1200 for a 6x9 trim, scaled
-    # by the trim and placed inside the bleed so it bleeds on the outer edges.
-    fs = (6.0 * UPI) / 800.0
-    fx = front_x + B
-    fy = B
+    # ---- FRONT COVER: the cover design at 800x1200, scaled so its frame
+    # clears the safety margin and centred on the trimmed front panel (the
+    # ground, painted above, is what bleeds).
+    fx = front_cx - 400.0 * fs
+    fy = mid_y - 600.0 * fs
     add(f'<g transform="translate({fx:.3f},{fy:.3f}) scale({fs:.6f})">')
     add(front_panel_svg(front))
     add('</g>')
@@ -248,8 +264,10 @@ def build_svg(spine_in: float, with_url: bool, front: str = "hybrid") -> str:
     # ---- SPINE
     cx = spine_x + S / 2
     add('<g>')
+    sp_top = mid_y - frame_hh
+    sp_bot = mid_y + frame_hh
     for xx in (spine_x + 9, spine_x + S - 9):
-        add(f'<line x1="{xx:.2f}" y1="{safe:.2f}" x2="{xx:.2f}" y2="{H - safe:.2f}" '
+        add(f'<line x1="{xx:.2f}" y1="{sp_top:.2f}" x2="{xx:.2f}" y2="{sp_bot:.2f}" '
             f'stroke="{BONE}" stroke-width="1" opacity="0.30"/>')
     add(f'<g transform="translate({cx:.2f},{H / 2:.2f}) rotate(90)" '
         f'text-anchor="middle" font-family="{SERIF}">')
@@ -258,36 +276,42 @@ def build_svg(spine_in: float, with_url: bool, front: str = "hybrid") -> str:
     add(f'<text x="0" y="26" font-size="22" fill="{GOLD}" letter-spacing="3" '
         f'opacity="0.95">TRANSLATED BY CLAUDE</text>')
     add('</g>')
-    # the spine caps: one whole tile row each, on the tile grid (see TILE
-    # below), inside the safe area at either end
-    for yy in (math.ceil((safe + 8) / 50) * 50, math.floor((H - safe - 8 - 50) / 50) * 50):
-        add(f'<rect x="{spine_x + 13:.2f}" y="{yy:.2f}" width="{S - 26:.2f}" '
-            f'height="50" fill="url(#meander)" opacity="0.85"/>')
+    # the spine caps: whole tiles only, centred on the spine and level with
+    # the cover frames at either end. The band is drawn at the origin, where
+    # the tile grid starts, and moved into place, so no tile is ever cut.
+    cap_n = max(1, int((S - 30) // (50 * 0.9)))
+    cap_s = 0.9
+    cap_w = cap_n * 50 * cap_s
+    for yy in (sp_top + 8, sp_bot - 8 - 50 * cap_s):
+        add(f'<rect x="0" y="0" width="{cap_n * 50}" height="50" fill="url(#meander)" '
+            f'opacity="0.85" transform="translate({cx - cap_w / 2:.2f},{yy:.2f}) '
+            f'scale({cap_s})"/>')
     add('</g>')
 
-    # ---- BACK COVER
-    fr_x = back_x + B + 24
-    fr_y = B + 24
-    fr_w = P - 2 * B - 48
-    fr_h = H - 2 * B - 48
-    pad = 46
-    bx0 = fr_x + pad
-    bx1 = fr_x + fr_w - pad
-    bw = bx1 - bx0
+    # ---- BACK COVER: the same frame as the front, centred on the trimmed
+    # back panel; the bands are eight whole tiles wide.
+    fr_x = back_cx - frame_hw
+    fr_y = mid_y - frame_hh
+    fr_w = 2 * frame_hw
+    fr_h = 2 * frame_hh
+    bw = 400.0
+    bx0 = back_cx - bw / 2
+    bx1 = bx0 + bw
     add('<g>')
     add(f'<rect x="{fr_x:.2f}" y="{fr_y:.2f}" width="{fr_w:.2f}" height="{fr_h:.2f}" '
         f'fill="none" stroke="{BONE}" stroke-width="2.5" opacity="0.55"/>')
 
     # The meander tile is 50u square and is laid from the user-space origin,
-    # so a band shows exactly one whole row of it only when it is 50u tall
-    # and starts on a multiple of 50; anything else cuts the pattern.
+    # so each band is drawn at the origin, a whole number of tiles wide and
+    # one tile tall, and translated into place; anything else cuts the
+    # pattern.
     TILE = 50
     band_h = TILE
-    top_band_y = round((fr_y + 30) / TILE) * TILE
+    top_band_y = fr_y + 30
     imprint_h = 70 if with_url else 34
     imprint_y = fr_y + fr_h - 30 - imprint_h
     low_band_h = TILE
-    low_band_y = math.floor((imprint_y - 34 - low_band_h) / TILE) * TILE
+    low_band_y = imprint_y - 34 - low_band_h
     rule_y = low_band_y - 30
     epi_y = top_band_y + band_h + 62
     rule2_y = epi_y + 30
@@ -295,10 +319,10 @@ def build_svg(spine_in: float, with_url: bool, front: str = "hybrid") -> str:
     text_bottom = rule_y - 30
     avail = text_bottom - text_top
 
-    add(f'<rect x="{bx0:.2f}" y="{top_band_y:.2f}" width="{bw:.2f}" '
-        f'height="{band_h}" fill="url(#meander)" opacity="0.9"/>')
+    add(f'<rect x="0" y="0" width="{bw:.0f}" height="{band_h}" fill="url(#meander)" '
+        f'opacity="0.9" transform="translate({bx0:.2f},{top_band_y:.2f})"/>')
     add(f'<g font-family="{SERIF}" fill="{BONE}">')
-    add(f'<text x="{bx0 + bw / 2:.2f}" y="{epi_y:.2f}" font-size="26" '
+    add(f'<text x="{bx0 + bw / 2:.2f}" y="{epi_y:.2f}" font-size="23" '
         f'font-style="italic" text-anchor="middle" opacity="0.72">{EPIGRAPH_GRC}</text>')
     add(f'<line x1="{bx0 + bw / 2 - 90:.2f}" y1="{rule2_y:.2f}" '
         f'x2="{bx0 + bw / 2 + 90:.2f}" y2="{rule2_y:.2f}" '
@@ -325,14 +349,15 @@ def build_svg(spine_in: float, with_url: bool, front: str = "hybrid") -> str:
     # the shield register's rules and dots, echoing the front
     add(f'<line x1="{bx0:.2f}" y1="{rule_y:.2f}" x2="{bx1:.2f}" y2="{rule_y:.2f}" '
         f'stroke="{BONE}" stroke-width="2" opacity="0.75"/>')
-    add(f'<rect x="{bx0 + 10:.2f}" y="{rule_y + 8:.2f}" width="{bw - 20:.2f}" '
-        f'height="13" fill="url(#dots)" opacity="0.75"/>')
-    add(f'<rect x="{bx0:.2f}" y="{low_band_y:.2f}" width="{bw:.2f}" '
-        f'height="{low_band_h}" fill="url(#meander)" opacity="0.75"/>')
+    # twenty whole dot tiles (18.75u each), centred, from the tile origin
+    add(f'<rect x="0" y="0" width="375" height="15" fill="url(#dots)" opacity="0.75" '
+        f'transform="translate({bx0 + bw / 2 - 187.5:.2f},{rule_y + 7:.2f})"/>')
+    add(f'<rect x="0" y="0" width="{bw:.0f}" height="{low_band_h}" fill="url(#meander)" '
+        f'opacity="0.75" transform="translate({bx0:.2f},{low_band_y:.2f})"/>')
 
     add(f'<g font-family="{SERIF}" fill="{BONE}" text-anchor="middle">')
-    add(f'<text x="{bx0 + bw / 2:.2f}" y="{imprint_y + 20:.2f}" font-size="18" '
-        f'opacity="0.62" letter-spacing="3">TRANSLATION CC0 \u00b7 APPARATUS CC BY 4.0</text>')
+    add(f'<text x="{bx0 + bw / 2:.2f}" y="{imprint_y + 20:.2f}" font-size="15" '
+        f'opacity="0.62" letter-spacing="2">TRANSLATION CC0 \u00b7 APPARATUS CC BY 4.0</text>')
     if with_url:
         add(f'<text x="{bx0 + bw / 2:.2f}" y="{imprint_y + 60:.2f}" font-size="26" '
             f'fill="{GOLD}" letter-spacing="2">{esc(SITE_URL)}</text>')

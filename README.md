@@ -118,7 +118,8 @@ overall; the page count is read from the built interior, or given with
 `--pages`. The front panel is the EPUB's cover (`art/iliad-cover-hybrid.svg`):
 the photoreal bronze shield, embedded as a data URI so the wrap is
 self-contained, under the vector rim, frame, and type; it prints at about
-416 ppi. `--front vector` substitutes the Geometric line-work shield of
+458 ppi. Both covers are centred on their trimmed panels (fold to trim),
+with the frames just inside Lulu's 0.5 in safety margin. `--front vector` substitutes the Geometric line-work shield of
 `art/iliad-cover.svg` for a fully vector wrap. The pattern bands are
 expanded into explicit tiles either way. `tools/check_print.py` and
 `tools/check_wrap.py` validate both files against the supplier's
