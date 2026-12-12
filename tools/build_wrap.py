@@ -272,7 +272,7 @@ def build_svg(spine_in: float, with_url: bool, front: str = "hybrid") -> str:
     add(f'<g transform="translate({cx:.2f},{H / 2:.2f}) rotate(90)" '
         f'text-anchor="middle" font-family="{SERIF}">')
     add(f'<text x="0" y="-13" font-size="46" fill="{BONE}" letter-spacing="2">'
-        f'HOMER\u2019S ILIAD</text>')
+        f'HOMER \u00b7 THE ILIAD</text>')
     add(f'<text x="0" y="26" font-size="22" fill="{GOLD}" letter-spacing="3" '
         f'opacity="0.95">TRANSLATED BY CLAUDE</text>')
     add('</g>')
@@ -382,8 +382,8 @@ def front_panel_svg(front: str = "hybrid") -> str:
     <text x="400" y="246" font-size="19" fill="{BONE}" opacity="0.55">Sing, goddess, the wrath of Peleus\u2019 son Achilles</text>
   </g>
   <g font-family="{SERIF}" text-anchor="middle" fill="{BONE}">
-    <text x="400" y="356" font-size="44" textLength="320" lengthAdjust="spacingAndGlyphs">HOMER\u2019S</text>
-    <text x="400" y="454" font-size="86" textLength="440" lengthAdjust="spacingAndGlyphs">ILIAD</text>
+    <text x="400" y="352" font-size="44" textLength="232" lengthAdjust="spacingAndGlyphs">HOMER</text>
+    <text x="400" y="450" font-size="74" textLength="600" lengthAdjust="spacingAndGlyphs">THE ILIAD</text>
     <line x1="280" y1="486" x2="520" y2="486" stroke="{GOLD}" stroke-width="1.3" opacity="0.9"/>
     <text x="400" y="526" font-size="30" fill="{GOLD}" textLength="220" lengthAdjust="spacingAndGlyphs">\u0399\u039b\u0399\u0391\u03a3</text>
     <text x="400" y="568" font-size="18" letter-spacing="2" fill-opacity="0.78">LINE FOR LINE TRANSLATION BY FABLE 5</text>
