@@ -32,7 +32,7 @@ edition has a stable anchor: /read/book-06.html#L146.
 - [Index of names & places](https://wrath-sing-goddess.com/read/names.html)
 - [For further reading](https://wrath-sing-goddess.com/read/further-reading.html): the Iliad's
   ancient company
-- [About & downloads](https://wrath-sing-goddess.com/): EPUB, Kindle, paperback
+- [About & downloads](https://wrath-sing-goddess.com/): EPUB, Kobo, Kindle, paperback
 
 ## Companion
 

@@ -971,7 +971,7 @@ edition has a stable anchor: /read/book-06.html#L146.
 - [Index of names & places]({SITE}/read/names.html)
 - [For further reading]({SITE}/read/further-reading.html): the Iliad's
   ancient company
-- [About & downloads]({SITE}/): EPUB, Kindle, paperback
+- [About & downloads]({SITE}/): EPUB, Kobo, Kindle, paperback
 
 ## Companion
 
