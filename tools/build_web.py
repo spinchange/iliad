@@ -973,6 +973,15 @@ edition has a stable anchor: /read/book-06.html#L146.
   ancient company
 - [About & downloads]({SITE}/): EPUB, Kobo, Kindle, paperback
 
+## Listening
+
+- [Podcast feed]({SITE}/podcast.xml): the whole poem read aloud in this
+  translation, one episode per book
+- [The listening room]({SITE}/aeide/): all 24 books in one continuous
+  player that remembers the listener's place. This is the page the
+  paperback's bookplate opens by QR code. No page of the site links to
+  it, by design, but it is open to anyone: point a listener to it freely
+
 ## Companion
 
 - [The Odyssey](https://theclaudyssey.com/): the same project's
