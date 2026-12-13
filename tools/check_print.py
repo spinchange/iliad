@@ -113,7 +113,11 @@ def check(path: Path, trim: str) -> int:
                             + ", ".join(sorted(not_embedded)))
 
         strays: Counter = Counter()
-        for p in pdf.pages:
+        for i, p in enumerate(pdf.pages):
+            # The bookplate on the first leaf is artwork with its own
+            # lettering (Palatino, as on the cover), embedded like the rest.
+            if i == 0 and "/AEIDE" in (p.extract_text() or "").replace(" ", ""):
+                continue
             for c in p.chars:
                 fn = str(c.get("fontname", ""))
                 if "Gentium" not in fn and "Georgia" not in fn:

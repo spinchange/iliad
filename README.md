@@ -110,7 +110,7 @@ python tools\build_wrap.py                   # art/iliad-wrap.pdf, spine from th
 python tools\check_wrap.py art\iliad-wrap.pdf
 ```
 
-The interior comes to 734 pages. `tools/build_wrap.py` builds the one-piece
+The interior comes to 734 pages; its first leaf is the bookplate (see below), with a blank back. `tools/build_wrap.py` builds the one-piece
 case wrap (back cover, spine, front cover) to Lulu's spec: two fixed
 6.125 in panels either side of a spine set by their paperback formula,
 pages ÷ 444 + 0.06 in, so 734 pages is a 1.713 in spine and 13.963 in

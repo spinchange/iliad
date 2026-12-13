@@ -237,8 +237,20 @@ def contents_page(book_nums: list[int], arguments: dict[int, str],
 
 
 def front_matter() -> list[str]:
+    # Front endpaper: the AEIDE bookplate (tools/build_bookplate.py), whose
+    # QR code opens the unlisted listening page wrath-sing-goddess.com/aeide.
+    # It takes the first recto, at its own size, with a blank verso behind
+    # it, so the title page still falls on a recto. Inline styles, as for
+    # the BLANK leaf in build().
+    plate = (
+        '<div style="text-align:center;padding-top:1.1in">'
+        '<img src="bookplate.svg" alt="Ex libris" '
+        'style="width:3.2in;height:4.5in"/></div>'
+        '<div style="page-break-before:always;height:7in">'
+        '<p style="height:6in;margin:0">&#160;</p></div>'
+    )
     title = (
-        '<div class="titlepage">'
+        '<div class="titlepage" style="page-break-before:always">'
         '<p class="tp-title">The Iliad</p>'
         '<p class="tp-sub">a line-for-line translation</p>'
         '<hr class="tp-rule"/>'
@@ -303,7 +315,7 @@ def front_matter() -> list[str]:
         "translator\u2019s notes on the several books are collected at the "
         "back, before the guide to further reading and the index.</p>"
     )
-    return [title, copyright_html, epigraph, introduction_html(), note]
+    return [plate, title, copyright_html, epigraph, introduction_html(), note]
 
 
 def introduction_html() -> str:
@@ -657,6 +669,7 @@ def build(book_nums: list[int], trim: str, force_recto: bool,
     for f in ["Gentium-Regular.woff2", "Gentium-Italic.woff2"]:
         shutil.copy(EPUB_ASSETS / f, WORK / "fonts" / f)
     shutil.copy(BUILD / "print.css", WORK / "print.css")
+    shutil.copy(ROOT / "art" / "bookplate.svg", WORK / "bookplate.svg")
 
     front = front_matter()
     books: dict[int, dict] = {}

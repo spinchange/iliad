@@ -263,57 +263,62 @@ p.fr-body {
 .copyright-page { padding-top: 3.1in; }
 
 /* ---- Table of contents ----------------------------------------------
-   One line per book: number, argument, folio. Laid out as a table rather
-   than with flexbox or a tab stop — calibre's renderer gives table cells
-   reliable widths, whereas a flex row collapses here. */
-.toc { display: table; width: 100%; border-collapse: collapse; }
+   One entry per book: number, argument, folio. Each entry is its own
+   small table rather than a row of one large one — calibre's renderer
+   gives table cells reliable widths, whereas a flex row collapses here —
+   so the front- and back-matter rows, whose labels are long, do not set
+   the width of the book column, and an entry is never split across a
+   page break. */
+.toc { display: block; width: 100%; }
 p.toc-line {
-  display: table-row;
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+  margin: 0;
   font-size: 0.86em;
   line-height: 1.34;
+  page-break-inside: avoid;
+  break-inside: avoid;
 }
 p.toc-line > span {
   display: table-cell;
-  padding: 0.34em 0;
+  padding: 0.3em 0;
   vertical-align: top;
 }
 
-/* Column widths are set explicitly. Without them the table gives the
-   argument cell its minimum width and each summary stacks into a narrow
-   column six lines deep. */
+/* The book column is just wide enough for "Book 24"; the argument takes
+   the measure between it and the folio. */
 .toc-bk {
-  width: 15%;
+  width: 14%;
   white-space: nowrap;
-  padding-right: 0.6em !important;
   font-variant-numeric: lining-nums tabular-nums;
 }
 .toc-arg {
-  width: 68%;
   font-style: italic;
-  padding-right: 0.5em !important;
+  padding-right: 0.9em !important;
   hyphens: none;
 }
 /* No dot leader (see the Odyssey edition): the columns are aligned and
    the page number is hard right, which is how most literary editions set
    a contents page. */
-.toc-dots { width: 0; padding: 0 !important; }
+p.toc-line > span.toc-dots { display: none; }
 .toc-pg {
-  width: 8%;
+  width: 7%;
   text-align: right;
   white-space: nowrap;
-  padding-left: 0.8em !important;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* A little air above the first back-matter row, to set it off from the books. */
 p.toc-back-first > span { padding-top: 1.1em !important; }
 
-/* the front- and back-matter rows read as furniture, not as books; a
-   back-matter label may run to two lines, so it is not kept on one */
-p.toc-back .toc-bk { font-style: normal; white-space: normal; width: 60%; }
-p.toc-back .toc-arg { width: 23%; }
-p.toc-front .toc-bk { font-style: normal; white-space: normal; width: 60%; }
-p.toc-front .toc-arg { width: 23%; }
+/* the front- and back-matter rows read as furniture, not as books: the
+   label takes the whole measure up to the folio, and may run to two lines */
+p.toc-back > span.toc-arg, p.toc-front > span.toc-arg { display: none; }
+p.toc-back .toc-bk, p.toc-front .toc-bk {
+  font-style: normal; white-space: normal; width: auto;
+}
+p.toc-front > span { padding-bottom: 0.7em; }
 
 /* The proem epigraph page. */
 .epigraph-page { padding-top: 2.35in; text-align: center; }
