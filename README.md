@@ -185,6 +185,25 @@ and aligned against the exact input before it is accepted. `audiobook/`
 holds the pinned configuration and pronunciation registry; the generated
 candidates in `audiobook-build/` are not tracked.
 
+## The listening room and the bookplate
+
+`tools/build_web.py` also writes `docs/aeide/` — *ἄειδε*, "sing," the poem's
+second word — an unlisted page that plays the twenty-four books as one
+continuous audiobook: one player, a chapter list, speed and sleep controls,
+and the listener's place kept in the browser. It is not linked from any
+page, is left out of the sitemap, `llms.txt`, and the search index, and is
+marked `noindex`; the way in is the bookplate.
+
+`tools/build_bookplate.py` builds that bookplate (`art/bookplate.svg`,
+`print-build/bookplate.pdf`, and a 600 dpi PNG proof): a 3.2 × 4.5 in ex
+libris in one ink whose QR code opens the page. The build decodes the code
+four ways (clean, small, blurred, smudged) and fails if any does not read.
+Requires `segno`, `opencv-python`, and Playwright.
+
+```powershell
+python tools\build_bookplate.py
+```
+
 ## Licensing
 
 **The English translation** (the 15,687 verse lines in

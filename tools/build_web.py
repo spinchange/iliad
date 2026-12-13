@@ -1318,6 +1318,303 @@ footer{text-align:center; font-size:.8rem; opacity:.7; padding:20px 0 40px}
 """
 
 
+# ---------------------------------------------------------------------------
+# /aeide/ — the listening room. Unlisted: the only way in is the QR bookplate
+# printed for the book (tools/build_bookplate.py). Not linked from any page,
+# kept out of the sitemap, llms.txt and the search index, and marked noindex.
+# Streaming only: a custom player over the twenty-four book files already on
+# the audio host, played as one continuous book, with no download button.
+# Ported from the Lucretius edition's /audi/.
+
+AEIDE_CSS = """\
+.aeide{max-width:560px}
+.plate{position:relative; margin:30px 0 26px; padding:26px 22px 22px;
+  text-align:center; border:2px solid rgba(201,155,63,.75);
+  outline:1px solid rgba(201,155,63,.35); outline-offset:5px;
+  background:rgba(0,0,0,.16)}
+.plate::before,.plate::after{content:"\\2766"; position:absolute; top:5px;
+  left:50%; transform:translateX(-50%); color:var(--gold); font-size:1.05rem;
+  line-height:1; opacity:.85}
+.plate::after{content:"\\2767"; top:auto; bottom:6px}
+.plate{padding-bottom:30px}
+.plate .exl{font-size:.72rem; letter-spacing:.42em; text-transform:uppercase;
+  color:var(--gold); margin:0}
+.plate h1{font-weight:normal; font-size:2.8rem; letter-spacing:.3em;
+  margin:.05em 0 .05em .32em; line-height:1.1}
+.plate .sub{font-size:.8rem; letter-spacing:.16em; text-transform:uppercase;
+  opacity:.75; margin:0 0 14px}
+.plate .epi{font-style:italic; margin:0; font-size:.98rem; opacity:.9}
+.plate .epi-en{margin:.3em 0 0; font-size:.85rem; opacity:.65}
+
+.deck{padding:18px 16px 14px; border:1px solid rgba(201,155,63,.3);
+  border-radius:8px; background:rgba(0,0,0,.22)}
+.now{text-align:center; margin:0 0 2px; color:var(--gold);
+  letter-spacing:.14em; font-variant:small-caps; font-size:1.1rem}
+.now-arg{text-align:center; font-style:italic; font-size:.86rem; opacity:.72;
+  margin:0 0 14px; min-height:2.6em; display:-webkit-box;
+  -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.btns{display:flex; justify-content:center; align-items:center; gap:18px;
+  margin:4px 0 12px}
+.btns button{background:none; border:1px solid rgba(201,155,63,.5);
+  color:var(--gold); font:inherit; cursor:pointer; border-radius:50%;
+  width:46px; height:46px; font-size:.78rem; letter-spacing:.02em}
+.btns button:hover{background:rgba(201,155,63,.12)}
+.btns #play{width:70px; height:70px; font-size:1.5rem; border-width:2px;
+  color:var(--bone); border-color:var(--gold)}
+.btns button:disabled{opacity:.35; cursor:default}
+.bar{width:100%; accent-color:var(--gold); margin:0}
+.times{display:flex; justify-content:space-between; font-size:.76rem;
+  opacity:.7; margin:2px 0 10px; font-variant-numeric:tabular-nums}
+.opts{display:flex; justify-content:center; gap:18px; font-size:.82rem;
+  flex-wrap:wrap}
+.opts label{opacity:.8}
+.opts select{font:inherit; color:var(--bone); background:rgba(0,0,0,.3);
+  border:1px solid rgba(201,155,63,.4); border-radius:4px; padding:2px 4px;
+  margin-left:4px}
+.resume{text-align:center; font-size:.84rem; margin:10px 0 0; opacity:.85}
+.resume button{font:inherit; color:var(--gold); background:none; border:0;
+  text-decoration:underline; cursor:pointer; padding:0}
+
+.chapters{list-style:none; margin:24px 0 0; padding:0}
+.chapters button{display:flex; width:100%; gap:14px; align-items:baseline;
+  text-align:left; padding:9px 12px; font:inherit; color:var(--bone);
+  background:none; border:1px solid transparent; border-radius:5px;
+  cursor:pointer; position:relative; overflow:hidden}
+.chapters button:hover{background:rgba(201,155,63,.1);
+  border-color:rgba(201,155,63,.35)}
+.chapters .on button{border-color:rgba(201,155,63,.55);
+  background:rgba(201,155,63,.08)}
+.chapters b{color:var(--gold); font-weight:normal; letter-spacing:.06em;
+  min-width:6.4em}
+.chapters span{flex:1; font-style:italic; opacity:.8; font-size:.9rem}
+.chapters em{font-style:normal; font-size:.78rem; opacity:.7;
+  white-space:nowrap}
+.chapters i{position:absolute; left:0; bottom:0; height:2px;
+  background:var(--gold); opacity:.6}
+.colophon{text-align:center; font-size:.8rem; opacity:.7; margin:26px 0 0}
+"""
+
+AEIDE_JS = r"""
+(function(){
+const BOOKS = __BOOKS__;
+const KEY = "iliad-aeide-v1";
+const a = document.getElementById("a");
+const $ = id => document.getElementById(id);
+const starts = []; let tot = 0;
+for (const b of BOOKS){ starts.push(tot); tot += b.dur; }
+let cur = 0, pendingSeek = null, sleepAt = null, sleepEndOfBook = false;
+
+function fmt(s){ s = Math.max(0, Math.floor(s));
+  const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  return (h ? h + ":" + String(m).padStart(2,"0") : m) + ":" + String(x).padStart(2,"0"); }
+
+function load(i, t, play){
+  cur = i; pendingSeek = t || 0;
+  if (a.getAttribute("src") !== BOOKS[i].url){ a.src = BOOKS[i].url; a.load(); }
+  else { a.currentTime = pendingSeek; pendingSeek = null; }
+  if (play) a.play().catch(()=>{});
+  paint(); meta();
+}
+a.addEventListener("loadedmetadata", () => {
+  if (pendingSeek !== null){ a.currentTime = pendingSeek; pendingSeek = null; }
+});
+function at(){ return starts[cur] + (pendingSeek !== null ? pendingSeek : (a.currentTime || 0)); }
+function seekGlobal(g){
+  g = Math.min(Math.max(0, g), tot - 1);
+  let i = 0; while (i < BOOKS.length - 1 && g >= starts[i+1]) i++;
+  load(i, g - starts[i], !a.paused);
+}
+function skip(d){
+  const t = (a.currentTime || 0) + d;
+  if (t < 0 && cur > 0) return load(cur-1, BOOKS[cur-1].dur + t, !a.paused);
+  if (t > BOOKS[cur].dur && cur < BOOKS.length-1) return load(cur+1, t - BOOKS[cur].dur, !a.paused);
+  a.currentTime = Math.min(Math.max(0, t), BOOKS[cur].dur);
+}
+a.addEventListener("ended", () => {
+  if (sleepEndOfBook){ sleepEndOfBook = false; $("sleep").value = "0"; save(); paint(); return; }
+  if (cur < BOOKS.length - 1) load(cur + 1, 0, true);
+  else { save(true); paint(); }
+});
+
+const bar = $("bar"); bar.max = Math.floor(tot); let dragging = false;
+bar.addEventListener("input", () => { dragging = true; $("t0").textContent = fmt(+bar.value); });
+bar.addEventListener("change", () => { dragging = false; seekGlobal(+bar.value); });
+
+$("play").onclick = () => a.paused ? a.play().catch(()=>{}) : a.pause();
+$("back").onclick = () => skip(-15);
+$("fwd").onclick = () => skip(30);
+$("prev").onclick = () => load(Math.max(0, (a.currentTime > 5 ? cur : cur-1)), 0, !a.paused);
+$("next").onclick = () => { if (cur < BOOKS.length-1) load(cur+1, 0, !a.paused); };
+$("rate").onchange = e => { a.playbackRate = +e.target.value; save(); };
+a.addEventListener("loadeddata", () => { a.playbackRate = +$("rate").value; });
+$("sleep").onchange = e => {
+  const v = e.target.value; sleepAt = null; sleepEndOfBook = false;
+  if (v === "end") sleepEndOfBook = true; else if (+v) sleepAt = Date.now() + v*60000;
+};
+document.querySelectorAll(".chapters button").forEach((btn, i) => {
+  btn.onclick = () => load(i, 0, true);
+});
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+  if (e.code === "Space"){ e.preventDefault(); $("play").click(); }
+  else if (e.code === "ArrowLeft") skip(-15);
+  else if (e.code === "ArrowRight") skip(30);
+});
+a.addEventListener("contextmenu", e => e.preventDefault());
+
+function paint(){
+  const g = at();
+  $("play").textContent = a.paused ? "▶" : "❚❚";
+  $("play").setAttribute("aria-label", a.paused ? "Play" : "Pause");
+  $("now").textContent = "Book " + BOOKS[cur].roman;
+  $("now-arg").textContent = BOOKS[cur].arg;
+  if (!dragging){ bar.value = Math.floor(g); $("t0").textContent = fmt(g); }
+  $("t1").textContent = "−" + fmt(tot - g);
+  $("tb").textContent = fmt(at() - starts[cur]) + " / " + fmt(BOOKS[cur].dur) + " in Book " + BOOKS[cur].roman;
+  document.querySelectorAll(".chapters li").forEach((li, i) => {
+    li.classList.toggle("on", i === cur);
+    const done = i < cur ? 1 : i > cur ? 0 : (at() - starts[i]) / BOOKS[i].dur;
+    li.querySelector("i").style.width = (100 * Math.min(1, done)) + "%";
+  });
+  $("prev").disabled = cur === 0 && (a.currentTime || 0) <= 5;
+  $("next").disabled = cur === BOOKS.length - 1;
+}
+function save(finished){
+  try { localStorage.setItem(KEY, JSON.stringify(finished ? {done:1, rate:a.playbackRate}
+    : {book:cur, t:Math.floor(a.currentTime || 0), rate:a.playbackRate})); } catch(e){}
+}
+let lastSave = 0;
+a.addEventListener("timeupdate", () => {
+  paint();
+  if (Date.now() - lastSave > 5000){ lastSave = Date.now(); save(); }
+  if (sleepAt && Date.now() >= sleepAt){ sleepAt = null; a.pause(); $("sleep").value = "0"; }
+  if ("mediaSession" in navigator && navigator.mediaSession.setPositionState && a.duration){
+    try { navigator.mediaSession.setPositionState({duration:a.duration,
+      playbackRate:a.playbackRate, position:Math.min(a.currentTime, a.duration)}); } catch(e){}
+  }
+});
+a.addEventListener("play", () => { paint(); $("resume").hidden = true; });
+a.addEventListener("pause", () => { paint(); save(); });
+window.addEventListener("pagehide", () => save());
+
+function meta(){
+  if (!("mediaSession" in navigator)) return;
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: "Book " + BOOKS[cur].roman, artist: "Homer",
+    album: "The Iliad",
+    artwork: [{src: "__ART__", sizes: "1600x2400", type: "image/jpeg"}]});
+}
+if ("mediaSession" in navigator){
+  const ms = navigator.mediaSession, set = (k, f) => { try { ms.setActionHandler(k, f); } catch(e){} };
+  set("play", () => a.play()); set("pause", () => a.pause());
+  set("seekbackward", d => skip(-(d.seekOffset || 15)));
+  set("seekforward", d => skip(d.seekOffset || 30));
+  set("seekto", d => { a.currentTime = d.seekTime; });
+  set("previoustrack", () => $("prev").click());
+  set("nexttrack", () => $("next").click());
+}
+
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+if (saved && saved.rate){ $("rate").value = String(saved.rate); }
+if (saved && saved.book !== undefined && (saved.book > 0 || saved.t > 30)){
+  load(saved.book, saved.t, false);
+  $("resume").hidden = false;
+  $("resume-at").textContent = "Book " + BOOKS[saved.book].roman + " at " + fmt(saved.t);
+  $("resume-start").onclick = () => { load(0, 0, true); };
+} else {
+  load(0, 0, false);
+}
+})();
+"""
+
+
+def build_aeide(audio: dict[int, dict], books: dict[int, dict]) -> str:
+    if len(audio) != 24:
+        raise SystemExit("/aeide/ needs all twenty-four books live on the audio host")
+    data = [{"roman": ROMAN[n-1], "url": audio[n]["url"],
+             "dur": round(audio[n]["duration_seconds"], 3),
+             "arg": books[n]["argument"]} for n in range(1, 25)]
+    hours = sum(d["dur"] for d in data) / 3600
+    js = (AEIDE_JS.replace("__BOOKS__", json.dumps(data, ensure_ascii=False))
+                  .replace("__ART__", f"{SITE}/cover.jpg"))
+    chapters = "".join(
+        f'<li><button type="button"><b>Book {d["roman"]}</b>'
+        f'<span>{esc(d["arg"].rstrip("."))}</span>'
+        f'<em>{minutes(d["dur"])}</em><i></i></button></li>' for d in data)
+    title = "Aeide — the Iliad, read aloud"
+    desc = "Homer's Iliad, read aloud: all twenty-four books."
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:image" content="{SITE}/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../read/read.css?v={css_version()}">
+<style>
+{AEIDE_CSS}</style>
+</head>
+<body>
+<div class="meander"></div>
+<div class="wrap aeide">
+<header class="plate">
+<p class="exl">Ex libris</p>
+<h1 lang="grc">ΑΕΙΔΕ</h1>
+<p class="sub">The Iliad &middot; read aloud</p>
+<p class="epi" lang="grc">τῇ ὅ γε θυμὸν ἔτερπεν, ἄειδε δ’ ἄρα κλέα ἀνδρῶν.<br>
+Πάτροκλος δέ οἱ οἶος ἐναντίος ἧστο σιωπῇ</p>
+<p class="epi-en">with this he was pleasuring his heart, and singing the fames of men.<br>
+And Patroclus alone sat facing him, in silence &nbsp;(9.189&ndash;190)</p>
+</header>
+
+<section class="deck" aria-label="Player">
+<audio id="a" preload="metadata" controlslist="nodownload noplaybackrate"></audio>
+<p class="now" id="now">Book I</p>
+<p class="now-arg" id="now-arg"></p>
+<div class="btns">
+<button id="prev" type="button" aria-label="Previous book">&#x23EE;</button>
+<button id="back" type="button" aria-label="Back 15 seconds">&minus;15</button>
+<button id="play" type="button" aria-label="Play">&#x25B6;</button>
+<button id="fwd" type="button" aria-label="Forward 30 seconds">+30</button>
+<button id="next" type="button" aria-label="Next book">&#x23ED;</button>
+</div>
+<input id="bar" class="bar" type="range" min="0" step="1" value="0" aria-label="Position in the whole poem">
+<div class="times"><span id="t0">0:00</span><span id="tb"></span><span id="t1"></span></div>
+<div class="opts">
+<label>Speed<select id="rate">
+<option value="0.8">0.8&times;</option><option value="0.9">0.9&times;</option>
+<option value="1" selected>1&times;</option><option value="1.1">1.1&times;</option>
+<option value="1.25">1.25&times;</option><option value="1.5">1.5&times;</option>
+<option value="1.75">1.75&times;</option><option value="2">2&times;</option>
+</select></label>
+<label>Sleep<select id="sleep">
+<option value="0" selected>off</option><option value="15">15 min</option>
+<option value="30">30 min</option><option value="45">45 min</option>
+<option value="60">1 hour</option><option value="end">end of book</option>
+</select></label>
+</div>
+<p class="resume" id="resume" hidden>Picking up where you left off: <span id="resume-at"></span>
+&middot; <button type="button" id="resume-start">start from the beginning</button></p>
+</section>
+
+<ol class="chapters">{chapters}</ol>
+
+<p class="colophon">Twenty-four books, {hours:.1f} hours. Your place is kept in this browser; nothing is sent anywhere.<br>
+The text: <a href="../read/index.html">the reading edition</a>.</p>
+</div>
+<div class="meander"></div>
+<script>{js}</script>
+</body>
+</html>
+"""
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "read.css").write_text(CSS, encoding="utf-8")
@@ -1340,8 +1637,11 @@ def main() -> None:
     names_html, n_entries = build_names()
     (OUT / "names.html").write_text(names_html, encoding="utf-8")
     build_api(books, n_entries)
+    (DOCS / "aeide").mkdir(exist_ok=True)
+    (DOCS / "aeide" / "index.html").write_text(build_aeide(audio, books),
+                                               encoding="utf-8")
     print("index.html + introduction.html + further-reading.html + names.html "
-          "+ read.css + api/")
+          "+ read.css + api/ + aeide/")
     print("now refresh the search bundle:  npx -y pagefind --site docs")
 
 
