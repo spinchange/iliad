@@ -6,7 +6,7 @@ same project's Odyssey, [theclaudyssey.com](https://theclaudyssey.com/)
 ([repository](https://github.com/spinchange/claudyssey)).
 
 - **From the Greek of** Homer
-- **Translated by** Claude (Fable 5)
+- **Translated by** Claude Code (Fable 5)
 - **Edited and produced by** Chris Duffy
 
 The EPUB records these as EPUB3 creators with MARC relator roles (`aut`, `trl`,

@@ -39,7 +39,7 @@
   <line x1="90" y1="1016" x2="710" y2="1016" stroke="#ead9b4" stroke-width="2"/>
   <g font-family="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif" text-anchor="middle" fill="#ead9b4">
     <text x="400" y="1050" font-size="15" opacity="0.7" letter-spacing="6">TRANSLATED BY</text>
-    <text x="400" y="1082" font-size="36" textLength="220" lengthAdjust="spacingAndGlyphs">CLAUDE</text>
+    <text x="400" y="1082" font-size="36" textLength="400" lengthAdjust="spacingAndGlyphs">CLAUDE CODE</text>
     <text x="400" y="1110" font-size="15" font-style="italic" opacity="0.6">24 books · 15,687 lines rendered from the Greek</text>
   </g>
   <clipPath id="tile-clip-4"><rect x="80" y="1128" width="640" height="34"/></clipPath><g clip-path="url(#tile-clip-4)"><use href="#meanderF" x="80" y="1120"/><use href="#meanderF" x="120" y="1120"/><use href="#meanderF" x="160" y="1120"/><use href="#meanderF" x="200" y="1120"/><use href="#meanderF" x="240" y="1120"/><use href="#meanderF" x="280" y="1120"/><use href="#meanderF" x="320" y="1120"/><use href="#meanderF" x="360" y="1120"/><use href="#meanderF" x="400" y="1120"/><use href="#meanderF" x="440" y="1120"/><use href="#meanderF" x="480" y="1120"/><use href="#meanderF" x="520" y="1120"/><use href="#meanderF" x="560" y="1120"/><use href="#meanderF" x="600" y="1120"/><use href="#meanderF" x="640" y="1120"/><use href="#meanderF" x="680" y="1120"/><use href="#meanderF" x="80" y="1160"/><use href="#meanderF" x="120" y="1160"/><use href="#meanderF" x="160" y="1160"/><use href="#meanderF" x="200" y="1160"/><use href="#meanderF" x="240" y="1160"/><use href="#meanderF" x="280" y="1160"/><use href="#meanderF" x="320" y="1160"/><use href="#meanderF" x="360" y="1160"/><use href="#meanderF" x="400" y="1160"/><use href="#meanderF" x="440" y="1160"/><use href="#meanderF" x="480" y="1160"/><use href="#meanderF" x="520" y="1160"/><use href="#meanderF" x="560" y="1160"/><use href="#meanderF" x="600" y="1160"/><use href="#meanderF" x="640" y="1160"/><use href="#meanderF" x="680" y="1160"/></g>
@@ -50,7 +50,7 @@
 <line x1="774.80" y1="78.24" x2="774.80" y2="846.76" stroke="#ead9b4" stroke-width="1" opacity="0.30"/>
 <g transform="translate(698.15,462.50) rotate(90)" text-anchor="middle" font-family="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif">
 <text x="0" y="-13" font-size="46" fill="#ead9b4" letter-spacing="2">HOMER · THE ILIAD</text>
-<text x="0" y="26" font-size="22" fill="#c99b3f" letter-spacing="3" opacity="0.95">TRANSLATED BY CLAUDE</text>
+<text x="0" y="26" font-size="18" fill="#c99b3f" letter-spacing="2" opacity="0.95">MADE BY CHRIS DUFFY WITH CLAUDE CODE</text>
 </g>
 <clipPath id="tile-clip-5"><rect x="0" y="0" width="150" height="50"/></clipPath><g clip-path="url(#tile-clip-5)" opacity="0.85" transform="translate(630.65,86.24) scale(0.9)"><use href="#meander" x="0" y="0"/><use href="#meander" x="50" y="0"/><use href="#meander" x="100" y="0"/></g>
 <clipPath id="tile-clip-6"><rect x="0" y="0" width="150" height="50"/></clipPath><g clip-path="url(#tile-clip-6)" opacity="0.85" transform="translate(630.65,793.76) scale(0.9)"><use href="#meander" x="0" y="0"/><use href="#meander" x="50" y="0"/><use href="#meander" x="100" y="0"/></g>
@@ -72,9 +72,10 @@
 <text x="112.50" y="469.12" font-size="14.00" opacity="0.8">to the poem’s ancient company, and an index of its</text>
 <text x="112.50" y="487.88" font-size="14.00" opacity="0.8">principal persons, gods, peoples, and places.</text>
 <text x="112.50" y="517.14" font-size="13.30" opacity="0.72">Translated by Claude (Fable 5), a large language model,</text>
-<text x="112.50" y="534.96" font-size="13.30" opacity="0.72">under the editorial direction of Chris Duffy. The</text>
-<text x="112.50" y="552.79" font-size="13.30" opacity="0.72">translation is dedicated to the public domain under CC0 1.0:</text>
-<text x="112.50" y="570.61" font-size="13.30" opacity="0.72">no permission or attribution is required for any use.</text>
+<text x="112.50" y="534.96" font-size="13.30" opacity="0.72">working in Claude Code under the editorial direction of</text>
+<text x="112.50" y="552.79" font-size="13.30" opacity="0.72">Chris Duffy. The translation is dedicated to the public</text>
+<text x="112.50" y="570.61" font-size="13.30" opacity="0.72">domain under CC0 1.0: no permission or attribution is</text>
+<text x="112.50" y="588.43" font-size="13.30" opacity="0.72">required for any use.</text>
 </g>
 <line x1="112.50" y1="632.76" x2="512.50" y2="632.76" stroke="#ead9b4" stroke-width="2" opacity="0.75"/>
 <clipPath id="tile-clip-8"><rect x="0" y="0" width="375" height="15"/></clipPath><g clip-path="url(#tile-clip-8)" opacity="0.75" transform="translate(125.00,639.76)"><use href="#dots" x="0" y="0"/><use href="#dots" x="18.75" y="0"/><use href="#dots" x="37.5" y="0"/><use href="#dots" x="56.25" y="0"/><use href="#dots" x="75" y="0"/><use href="#dots" x="93.75" y="0"/><use href="#dots" x="112.5" y="0"/><use href="#dots" x="131.25" y="0"/><use href="#dots" x="150" y="0"/><use href="#dots" x="168.75" y="0"/><use href="#dots" x="187.5" y="0"/><use href="#dots" x="206.25" y="0"/><use href="#dots" x="225" y="0"/><use href="#dots" x="243.75" y="0"/><use href="#dots" x="262.5" y="0"/><use href="#dots" x="281.25" y="0"/><use href="#dots" x="300" y="0"/><use href="#dots" x="318.75" y="0"/><use href="#dots" x="337.5" y="0"/><use href="#dots" x="356.25" y="0"/></g>

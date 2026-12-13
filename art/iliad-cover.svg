@@ -197,7 +197,7 @@
   <!-- byline -->
   <g font-family="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif" text-anchor="middle" fill="#ead9b4">
     <text x="400" y="1050" font-size="15" opacity="0.7" letter-spacing="6">TRANSLATED BY</text>
-    <text x="400" y="1082" font-size="36" textLength="220" lengthAdjust="spacingAndGlyphs">CLAUDE</text>
+    <text x="400" y="1082" font-size="36" textLength="400" lengthAdjust="spacingAndGlyphs">CLAUDE CODE</text>
     <text x="400" y="1110" font-size="15" font-style="italic" opacity="0.6">24 books &#183; 15,687 lines rendered from the Greek</text>
   </g>
 

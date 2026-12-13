@@ -113,10 +113,10 @@ BLURB2 = (
 )
 
 BLURB3 = (
-    "Translated by Claude (Fable 5), a large language model, under the "
-    "editorial direction of Chris Duffy. The translation is dedicated to "
-    "the public domain under CC0 1.0: no permission or attribution is "
-    "required for any use."
+    "Translated by Claude (Fable 5), a large language model, working in "
+    "Claude Code under the editorial direction of Chris Duffy. The "
+    "translation is dedicated to the public domain under CC0 1.0: no "
+    "permission or attribution is required for any use."
 )
 
 EPIGRAPH_GRC = ("\u03bc\u1fc6\u03bd\u03b9\u03bd \u1f04\u03b5\u03b9\u03b4\u03b5 "
@@ -273,8 +273,8 @@ def build_svg(spine_in: float, with_url: bool, front: str = "hybrid") -> str:
         f'text-anchor="middle" font-family="{SERIF}">')
     add(f'<text x="0" y="-13" font-size="46" fill="{BONE}" letter-spacing="2">'
         f'HOMER \u00b7 THE ILIAD</text>')
-    add(f'<text x="0" y="26" font-size="22" fill="{GOLD}" letter-spacing="3" '
-        f'opacity="0.95">TRANSLATED BY CLAUDE</text>')
+    add(f'<text x="0" y="26" font-size="18" fill="{GOLD}" letter-spacing="2" '
+        f'opacity="0.95">MADE BY CHRIS DUFFY WITH CLAUDE CODE</text>')
     add('</g>')
     # the spine caps: whole tiles only, centred on the spine and level with
     # the cover frames at either end. The band is drawn at the origin, where
@@ -397,7 +397,7 @@ def front_panel_svg(front: str = "hybrid") -> str:
   <line x1="90" y1="1016" x2="710" y2="1016" stroke="{BONE}" stroke-width="2"/>
   <g font-family="{SERIF}" text-anchor="middle" fill="{BONE}">
     <text x="400" y="1050" font-size="15" opacity="0.7" letter-spacing="6">TRANSLATED BY</text>
-    <text x="400" y="1082" font-size="36" textLength="220" lengthAdjust="spacingAndGlyphs">CLAUDE</text>
+    <text x="400" y="1082" font-size="36" textLength="400" lengthAdjust="spacingAndGlyphs">CLAUDE CODE</text>
     <text x="400" y="1110" font-size="15" font-style="italic" opacity="0.6">24 books · 15,687 lines rendered from the Greek</text>
   </g>
   <rect x="80" y="1128" width="640" height="34" fill="url(#meanderF)"/>

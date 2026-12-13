@@ -198,7 +198,7 @@ def title_page() -> str:
         '<p class="tp-role">from the Greek of</p>\n\n'
         '<p class="tp-name">Homer</p>\n\n'
         '<p class="tp-role">translated by</p>\n\n'
-        '<p class="tp-name">Claude <span class="tp-small">(Fable 5)</span></p>\n\n'
+        '<p class="tp-name">Claude Code <span class="tp-small">(Fable 5)</span></p>\n\n'
         '<p class="tp-role">edited and produced by</p>\n\n'
         '<p class="tp-name">Chris Duffy</p>\n\n'
         '</div>\n\n'
@@ -378,7 +378,7 @@ def build(book_nums: list[int]) -> Path:
         "subtitle: A line-for-line translation\n"
         "creator:\n"
         "  - role: aut\n    text: Homer\n"
-        "  - role: trl\n    text: Claude (Fable 5)\n"
+        "  - role: trl\n    text: Claude Code (Fable 5)\n"
         "  - role: edt\n    text: Chris Duffy\n"
         "language: en\n"
         "rights: >-\n"

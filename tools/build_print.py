@@ -245,7 +245,7 @@ def front_matter() -> list[str]:
         '<p class="tp-role">from the Greek of</p>'
         '<p class="tp-name">Homer</p>'
         '<p class="tp-role">translated by</p>'
-        '<p class="tp-name">Claude <span class="tp-small">(Fable 5)</span></p>'
+        '<p class="tp-name">Claude Code <span class="tp-small">(Fable 5)</span></p>'
         '<p class="tp-role">edited and produced by</p>'
         '<p class="tp-name">Chris Duffy</p>'
         "</div>"
@@ -595,17 +595,30 @@ def _clear_running_heads(pdf_path: Path, pages: set[int]) -> int:
     except ImportError:
         return 0
     reader = PdfReader(str(pdf_path))
+
+    def _forms(page):
+        """The page's header/footer forms. calibre names them
+        /HeaderFooterNNN up to 9.11 and /XObN from 9.17; the interior has
+        no other form XObjects."""
+        res = page.get("/Resources")
+        xo = res.get_object().get("/XObject") if res else None
+        if not xo:
+            return []
+        return [ref for name, ref in xo.get_object().items()
+                if str(name).startswith(("/HeaderFooter", "/XOb"))
+                and ref.get_object().get("/Subtype") == "/Form"]
+
+    # never empty a form that a page outside the set also draws
+    keep = {getattr(ref, "idnum", None)
+            for i, page in enumerate(reader.pages) if i not in pages
+            for ref in _forms(page)}
     cleared = 0
     for i, page in enumerate(reader.pages):
         if i not in pages:
             continue
-        res = page.get("/Resources")
-        xo = res.get_object().get("/XObject") if res else None
-        if not xo:
-            continue
         hit = False
-        for name, ref in xo.get_object().items():
-            if not str(name).startswith("/HeaderFooter"):
+        for ref in _forms(page):
+            if getattr(ref, "idnum", None) in keep:
                 continue
             ref.get_object().set_data(b"")
             hit = True
@@ -899,6 +912,11 @@ def build(book_nums: list[int], trim: str, force_recto: bool,
             print(f"cleared the running head and folio from {cleared} page(s)"
                   f" ({len(blanks_found)} blank leaf/leaves, "
                   f"{len(strip) - len(blanks_found)} front matter)")
+        if cleared < len(strip):
+            print(f"  WARNING: only {cleared} of {len(strip)} front-matter and "
+                  "blank pages were cleared; some still carry a running head "
+                  "or folio. Check how this calibre names the header/footer "
+                  "form (_clear_running_heads).")
     if guide_titles:
         n = _strip_outline(out, guide_titles)
         if n:
