@@ -84,7 +84,7 @@ ebook-convert epub-build\iliad.epub epub-build\iliad.azw3
 ebook-convert epub-build\iliad.epub epub-build\iliad.pdf --paper-size a5 --pdf-page-numbers
 ```
 
-The built files are attached to each
+The EPUB, KEPUB, and Kindle files are attached to each
 [release](https://github.com/spinchange/iliad/releases), which is where the
 site's download buttons point.
 
